@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="arquivos/icone-so.png">
 <link rel="apple-touch-icon" href="arquivos/icone-so.png">
 <link rel="canonical" href="https://www.soulprofessional.com.br/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Soul Professional", "url": "https://www.soulprofessional.com.br/", "logo": "https://www.soulprofessional.com.br/arquivos/logo-areia.png", "description": "Marca brasileira de cosméticos capilares profissionais, presente nos melhores salões do Brasil e do mundo.", "email": "contato@soulprofessional.com.br", "telephone": "+55 11 99222-6944", "address": {"@type": "PostalAddress", "streetAddress": "Rua Sena Madureira, 1355, Bloco 1", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04021-051", "addressCountry": "BR"}, "sameAs": ["https://lojasoulprofessional.com.br/", "https://www.instagram.com/soulprofessionals", "https://g.page/r/CXenuItdw9rBEBM"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Soul Professional", "url": "https://www.soulprofessional.com.br/", "logo": "https://www.soulprofessional.com.br/arquivos/logo-areia.png", "description": "Marca brasileira de cosméticos capilares profissionais, presente nos melhores salões do Brasil e do mundo.", "email": "contato@soulprofessional.com.br", "telephone": "+55 11 99222-6944", "address": {"@type": "PostalAddress", "streetAddress": "Rua Sena Madureira, 1355, Bloco 1", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04021-051", "addressCountry": "BR"}, "sameAs": ["https://lojasoulprofessional.com.br/", "https://www.instagram.com/soulprofessionals", "https://www.instagram.com/soulprofessional.us/", "https://g.page/r/CXenuItdw9rBEBM"]}</script>
 <title>Soul Professional | Shampoo e cosméticos capilares sem formol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300&display=swap">
@@ -312,6 +312,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .eua h2 { font-size: clamp(34px, 4.6vw, 60px); font-weight: 300; line-height: 1.08; margin: 18px 0 24px; }
 .eua h2 em, .eua h3 em { font-style: italic; color: var(--areia); }
 .eua-texto p { font-size: clamp(16px, 1.4vw, 19px); color: #e9e0da; max-width: 56ch; }
+.eua-ig { margin-top: 28px; }
+.eua-ig b { font-weight: 600; }
 .eua-foto { margin: 0; }
 .eua-foto img { width: 100%; height: auto; display: block; border: 1px solid #3a3a37; }
 .eua-foto figcaption { font-size: 13px; color: #b9b1ab; margin-top: 10px; }
@@ -337,7 +339,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .eua-convite .acoes { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .eua-link { color: var(--areia); font-size: 14px; }
 @media (max-width: 900px) {
-  .eua-topo, .eua-convite { grid-template-columns: 1fr; }
+  .eua-topo, .eua-convite { grid-template-columns: minmax(0, 1fr); }
+  .eua-ig .botao { flex-wrap: wrap; justify-content: flex-start; gap: 4px 10px; max-width: 100%; }
   .eua-dados { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .eua-trilha { grid-template-columns: 1fr; }
   .eua-trilha li { border-top: 0; border-left: 1px solid #3a3a37; padding: 0 0 26px 24px; }
@@ -759,6 +762,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
           <span class="rotulo surge" data-t="u_rotulo">Nos Estados Unidos</span>
           <h2 id="titulo-eua" class="surge d1" data-t="u_titulo">Um sucesso que <em>já é realidade nos EUA</em></h2>
           <p class="surge d2" data-t="u_texto">Além de estar em mais de 30 países, a <b>Soul Professional</b> já faz parte da rotina dos salões de Miami. Os produtos são registrados na FDA e estão prontos para venda, a marca tem empresa própria na Flórida e Glauber Serafim, citado pela Forbes entre os 23 cabeleireiros mais renomados do mundo, está sempre no país com seus cursos.</p>
+          <div class="acoes eua-ig surge d3"><a class="botao b-branco" href="https://www.instagram.com/soulprofessional.us/" target="_blank" rel="noopener"><span data-t="u_ig">Instagram nos EUA</span> <b>@soulprofessional.us</b> <span class="seta" aria-hidden="true">→</span></a></div>
         </div>
         <figure class="eua-foto surge d2">
           <img src="arquivos/times-square.webp" alt="Telão da Times Square, em Nova York, com a marca Soul Professional" width="720" height="400" loading="lazy">
@@ -859,7 +863,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
     <div class="grade">
       <div><img src="arquivos/logo-areia.png" alt="Soul Professional" width="168" height="43"><p class="assinatura" data-t="assinatura">Cuidando da sua beleza e alma.</p></div>
       <div><h4 data-t="r_marca">A marca</h4><ul><li><a href="#linhas" data-t="nav_linhas">Linhas</a></li><li><a href="#sem-formol" data-t="nav_formol">Sem formol</a></li><li><a href="#historia" data-t="nav_historia">Nossa história</a></li><li><a href="#fabrica" data-t="nav_fabrica">Fábrica</a></li><li><a href="#mundo" data-t="nav_mundo">No mundo</a></li><li><a href="#eua" data-t="nav_eua">EUA</a></li><li><a href="#profissionais" data-t="nav_prof">Profissionais</a></li><li><a href="#distribuidores" data-t="d_rotulo">Distribuidores</a></li></ul></div>
-      <div><h4 data-t="r_contato">Contato</h4><ul><li><a href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a></li><li><a href="https://wa.me/5511992226944" target="_blank" rel="noopener">WhatsApp (11) 99222-6944</a></li><li>contato@soulprofessional.com.br</li><li><a href="https://www.instagram.com/soulprofessionals/" target="_blank" rel="noopener">Instagram @soulprofessionals</a></li><li data-t="r_cidade">São Paulo, Brasil</li></ul></div>
+      <div><h4 data-t="r_contato">Contato</h4><ul><li><a href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a></li><li><a href="https://wa.me/5511992226944" target="_blank" rel="noopener">WhatsApp (11) 99222-6944</a></li><li>contato@soulprofessional.com.br</li><li><a href="https://www.instagram.com/soulprofessionals/" target="_blank" rel="noopener">Instagram @soulprofessionals</a></li><li><a href="https://www.instagram.com/soulprofessional.us/" target="_blank" rel="noopener"><span data-t="r_ig_us">Instagram EUA</span> @soulprofessional.us</a></li><li data-t="r_cidade">São Paulo, Brasil</li></ul></div>
     </div>
     <div class="fim"><span>Soul Professional</span><span>Português · English · Español</span></div>
   </div>
@@ -873,6 +877,8 @@ var TEXTOS = {
   en: {
     previa: "New institutional website preview, version 4. Nothing has been published on soulprofessional.com.br. Atmosphere images created with AI, to be replaced by real photos.",
     nav_linhas: "Lines", nav_teste: "Hair quiz", nav_formol: "Formaldehyde-free", nav_historia: "Our story", nav_mundo: "Worldwide", nav_prof: "Professionals", nav_contato: "Contact",
+    u_ig: "Instagram in the U.S.",
+    r_ig_us: "Instagram USA",
     fb2_rotulo: "Our own factory",
     fb2_titulo: "From our factory <em>to the best salons in the world</em>",
     fb2_texto: "The <b>Soul Professional</b> factory in Atibaia (São Paulo State) is the heart of the brand. There, technology and respect for nature come together to create every formula, and warehouses at strategic points in São Paulo take the products to salons in Brazil and in more than 30 countries.",
@@ -999,6 +1005,8 @@ var TEXTOS = {
   es: {
     previa: "Vista previa del nuevo sitio institucional, versión 4. Nada se ha publicado en soulprofessional.com.br. Imágenes de ambiente creadas con IA, a reemplazar por fotos reales.",
     nav_linhas: "Líneas", nav_teste: "Test del cabello", nav_formol: "Sin formol", nav_historia: "Nuestra historia", nav_mundo: "En el mundo", nav_prof: "Profesionales", nav_contato: "Contacto",
+    u_ig: "Instagram en EE. UU.",
+    r_ig_us: "Instagram EE. UU.",
     fb2_rotulo: "Fábrica propia",
     fb2_titulo: "De nuestra fábrica <em>a los mejores salones del mundo</em>",
     fb2_texto: "La fábrica de <b>Soul Professional</b>, en Atibaia (São Paulo), es el corazón de la marca. Allí la tecnología y el respeto por la naturaleza se unen para crear cada fórmula, y depósitos en puntos estratégicos de São Paulo llevan los productos a salones de Brasil y de más de 30 países.",
