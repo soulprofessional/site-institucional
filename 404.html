@@ -223,6 +223,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .passos span { color: #ece5df; font-size: 15px; }
 .selos-teste { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .selos-teste span { font-size: 13px; font-weight: 600; letter-spacing: .06em; border: 1px solid rgba(255,255,255,.55); padding: 6px 12px; }
+.celular { justify-self: center; position: relative; width: min(300px, 78vw); aspect-ratio: 300 / 620; background: #111; border-radius: 46px; padding: 12px; box-shadow: 0 40px 80px rgba(29,29,27,.45), inset 0 0 0 2px #333; transform: rotate(-3deg); transition: transform .8s var(--suave); }
+.celular:hover { transform: rotate(0deg) translateY(-6px); }
+.celular::before { content: ""; position: absolute; top: 22px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: #111; border-radius: 20px; z-index: 2; }
+.celular .tela { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: var(--branco); }
+.celular .tela img { position: absolute; top: 0; left: 0; width: 100%; height: auto; padding-top: 40px; background: var(--branco); animation: rola-tela 16s ease-in-out infinite; }
+@keyframes rola-tela { 0%, 12% { transform: translateY(0); } 50%, 62% { transform: translateY(calc(-100% + min(596px, 151vw))); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .celular .tela img { animation: none; } }
 .demo { background: var(--creme); color: var(--preto); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 60px rgba(29,29,27,.25); min-width: 0; }
 .demo .q { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--verde); }
 .demo .t { font-size: clamp(20px, 2.2vw, 26px); font-weight: 400; margin-top: -8px; }
@@ -262,6 +269,29 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .compromissos span { background: var(--branco); color: var(--preto); font-size: 14px; font-weight: 500; padding: 8px 14px; }
 
 /* história e pessoas */
+.selos-emb { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 520px) { .selos-emb { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.selos-emb li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; text-align: center; }
+.selos-emb img { height: 64px; width: auto; max-width: 100%; object-fit: contain; transition: transform .5s var(--suave); }
+.selos-emb li:hover img { transform: translateY(-4px); }
+.selos-emb span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grafite); line-height: 1.4; }
+.pessoa .destaques li { white-space: nowrap; }
+.forbes { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--preto); color: var(--branco); text-decoration: none; overflow: hidden; }
+@media (max-width: 760px) { .forbes { grid-template-columns: 1fr; } .forbes .capa-f img { max-width: 240px; } }
+.forbes .foto { overflow: hidden; }
+.forbes .capa-f { display: flex; align-items: center; justify-content: center; padding: clamp(28px, 4vw, 56px); background: #2a2a27; }
+.forbes .capa-f img { width: 100%; max-width: 340px; height: auto; max-height: none; object-fit: contain; box-shadow: 0 24px 48px rgba(0,0,0,.45); transform: rotate(-2deg); }
+.forbes:hover .capa-f img { transform: rotate(0deg) scale(1.03); }
+.forbes .foto img { width: 100%; height: 100%; max-height: 560px; object-fit: cover; object-position: 50% 25%; transition: transform 1.2s var(--suave); }
+.forbes:hover .foto img { transform: scale(1.05); }
+.forbes .texto-f { padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.forbes .rotulo { color: var(--areia); }
+.forbes .titulo-f { font-size: clamp(28px, 3.4vw, 44px); font-weight: 300; line-height: 1.12; }
+.forbes .titulo-f em { font-style: italic; color: var(--areia); }
+.forbes .desc-f { font-size: clamp(16px, 1.4vw, 18px); color: #e9e0da; max-width: 46ch; }
+.forbes .ver-f { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; display: inline-flex; gap: 10px; align-items: center; }
+.forbes:hover .seta { transform: translateX(4px); }
+.forbes .seta { transition: transform .35s var(--suave); }
 .historia { padding-block: clamp(72px, 10vw, 128px); }
 .historia blockquote { margin: 14px 0 clamp(40px, 6vw, 72px); font-size: clamp(30px, 4.4vw, 58px); font-weight: 300; line-height: 1.15; max-width: 22ch; }
 .historia blockquote em { font-style: italic; color: var(--ink-accent); }
@@ -467,8 +497,47 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
           <p data-t="o_p4">Ana também cuida muito da própria espiritualidade. Ela é reikiana e trabalha com cristais. Por isso, nossas composições levam óleos essenciais, que ajudam a promover bem-estar e o equilíbrio da alma, além de nutrir e preservar a saúde dos cabelos e do couro cabeludo.</p>
         </div>
         <p class="assinatura surge d3" data-t="o_assin"><b>Soul Professional</b>: da Amazônia à Ásia, cuidando do seu cabelo e da sua alma.</p>
-        <div class="compromissos surge d3"><span data-t="o_c1">Cruelty-free</span><span data-t="o_c2">Plantio de árvores com a S.O.S Amazônia</span></div>
+        <ul class="selos-emb surge d3">
+          <li><img src="arquivos/selo-made-in-brazil.png" alt="" width="368" height="180" loading="lazy"><span data-t="se1">Feito no Brasil</span></li>
+          <li><img src="arquivos/selo-cruelty-free.png" alt="" width="229" height="180" loading="lazy"><span data-t="se2">Não testado em animais</span></li>
+          <li><img src="arquivos/selo-paraben-free.png" alt="" width="226" height="180" loading="lazy"><span data-t="se3">Sem parabenos</span></li>
+          <li><img src="arquivos/selo-amazonia.svg" alt="" width="120" height="120" loading="lazy"><span data-t="se4">Apoio à Amazônia</span></li>
+        </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="historia faixa" id="historia" aria-labelledby="titulo-historia">
+    <div class="miolo">
+      <span class="rotulo surge" style="color:var(--ink-accent)" data-t="h_rotulo">Quem está à frente</span>
+      <blockquote id="titulo-historia" class="surge d1" data-t="h_frase">Pois da alma nasce o cuidado. <em>Do cuidado, nasce a beleza.</em></blockquote>
+      <div class="pessoas">
+        <article class="pessoa surge">
+          <div class="topo-p"><span class="retrato"><img src="arquivos/ana.jpg" alt="Ana Celia Mauro" width="104" height="104"></span>
+            <div><span class="cargo">CEO &amp; Founder</span><h3>Ana Celia Mauro</h3><span class="perfil">@anamellomauro</span></div></div>
+          <p data-t="a_texto">Fundou a <b>Soul Professional</b> em 2016 com um sonho: levar produtos de alta qualidade ao mercado profissional de beleza. Advogada dedicada às questões socioambientais e defensora dos direitos dos animais, participa de perto do desenvolvimento de cada fórmula.</p>
+          <p data-t="a_texto2">Em busca das melhores tecnologias, já percorreu mais de 35 países. É ela quem escolhe as matérias-primas, as essências e os óleos essenciais de origem sustentável que dão identidade à marca.</p>
+          <ul class="destaques"><li data-t="a_d1">Fundadora</li><li data-t="a_d2">Mais de 35 países visitados</li><li data-t="a_d3">Desenvolvimento das fórmulas</li><li data-t="a_d4">Causa animal</li></ul>
+          <div class="acoes"><a class="botao b-linha" href="https://www.instagram.com/anamellomauro/" target="_blank" rel="noopener" data-t="insta_ana">Instagram da Ana <span class="seta" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="pessoa surge d1">
+          <div class="topo-p"><span class="retrato"><img src="arquivos/glauber.jpg" alt="Glauber Serafim" width="104" height="104"></span>
+            <div><span class="cargo" data-t="g_cargo">Diretor técnico e artístico e sócio</span><h3>Glauber Serafim</h3><span class="perfil">@glauber_serafim</span></div></div>
+          <p data-t="g_texto">Hairstylist com 25 anos de carreira no Brasil e no exterior, formado em Moda e Fotografia pelo IED de Milão. Trabalhou na Mod's Hair, em Paris, e no Llongueras, em Barcelona, e passou cinco anos como formador e diretor artístico da Toni&nbsp;&amp;&nbsp;Guy, em Milão.</p>
+          <p data-t="g_texto2">Citado pela Forbes entre os 23 hairstylists mais conhecidos do mundo, assinou por cinco anos seguidos a semana de moda da Dolce &amp; Gabbana e já atendeu Snoop Dogg e Lenny Kravitz. Criador da técnica Balayage Surf e autor de dois livros de visagismo, visita em média 19 países por ano com cursos e workshops. É sócio da <b>Soul Professional</b> desde 2021.</p>
+          <ul class="destaques"><li data-t="g_d1">Citado pela Forbes</li><li data-t="g_d2">Semana de moda Dolce &amp; Gabbana</li><li data-t="g_d3">Criador do Balayage Surf</li><li data-t="g_d4">2 livros de visagismo</li></ul>
+          <div class="acoes"><a class="botao b-linha" href="https://www.instagram.com/glauber_serafim/" target="_blank" rel="noopener" data-t="insta_glauber">Instagram do Glauber <span class="seta" aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+      <a class="forbes surge" href="https://www.forbes.com/sites/chelseadavis/2023/10/11/soul-professional-duo-ana-mauro-and-glauber-serafim-explore-miamis-vibrant-brazilian-food-scene/" target="_blank" rel="noopener">
+        <span class="foto capa-f"><img src="arquivos/forbes-capa.webp" alt="Capa da Forbes com Ana Mauro e Glauber Serafim" width="792" height="1120" loading="lazy"></span>
+        <span class="texto-f">
+          <span class="rotulo" data-t="fb_rotulo">Na Forbes</span>
+          <span class="titulo-f" data-t="fb_titulo">Ana Mauro e Glauber Serafim, <em>a dupla à frente da Soul Professional</em></span>
+          <span class="desc-f" data-t="fb_texto">Em 2023, a Forbes apresentou os dois sócios e a visão da marca: produtos capilares de alta qualidade com ingredientes da Amazônia, aliados à conservação ambiental.</span>
+          <span class="ver-f" data-t="fb_ver">Ler a matéria na Forbes <span class="seta" aria-hidden="true">→</span></span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -477,8 +546,8 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
       <div class="grade">
         <div class="item surge"><span class="valor"><span data-conta="10">10</span><small data-t="n1u">anos</small></span><p data-t="n1">de mercado em cosméticos capilares profissionais</p></div>
         <div class="item surge d1"><span class="valor"><span data-t="n2v">+30</span><small data-t="n2u">países</small></span><p data-t="n2">nos melhores salões de beleza do mundo</p></div>
-        <div class="item surge d2"><span class="valor"><span data-conta="6">6</span><small data-t="n3u">feiras</small></span><p data-t="n3">internacionais desde 2024, com a ABIHPEC e a ApexBrasil</p></div>
-        <div class="item surge d3"><span class="valor"><span data-conta="5">5</span><small data-t="n4u">mercados</small></span><p data-t="n4">com registro sanitário, da União Europeia ao Japão</p></div>
+        <div class="item surge d2"><span class="valor"><span class="palavra" data-t="n3v">Sempre</span><small data-t="n3u">presente</small></span><p data-t="n3">nas maiores feiras de beleza do mundo</p></div>
+        <div class="item surge d3"><span class="valor"><span data-conta="9">9</span><small data-t="n4u">protocolos</small></span><p data-t="n4">de uso em um só frasco de Amazon Liss Organic</p></div>
       </div>
     </div>
   </section>
@@ -565,36 +634,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
         <div class="selos-teste surge d3"><span data-t="t_s1">Gratuito</span><span data-t="t_s2">Sem cadastro</span><span data-t="t_s3">Em poucos minutos</span></div>
         <div class="acoes surge d3"><a class="botao b-branco" href="https://lojasoulprofessional.com.br/consultor-de-cabelo/" target="_blank" rel="noopener" data-t="t_botao">Fazer o teste do cabelo <span class="seta" aria-hidden="true">→</span></a></div>
       </div>
-      <div class="demo surge d2" id="demo" aria-hidden="true">
-        <div class="barra"><i></i></div>
-        <span class="q" data-t="t_dq">Pergunta</span>
-        <span class="t" id="demo-pergunta">Como é o fio?</span>
-        <div class="ops" id="demo-opcoes"><span>Liso</span><span class="sel">Ondulado</span><span>Cacheado</span><span>Crespo</span></div>
-        <div class="res" id="demo-res"><img src="arquivos/produto-gloss.png" alt=""><div><b>Gloss Protein</b><small data-t="t_dr">Indicado para você</small></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="historia faixa" id="historia" aria-labelledby="titulo-historia">
-    <div class="miolo">
-      <span class="rotulo surge" style="color:var(--ink-accent)" data-t="h_rotulo">Nossa história</span>
-      <blockquote id="titulo-historia" class="surge d1" data-t="h_frase">Pois da alma nasce o cuidado. <em>Do cuidado, nasce a beleza.</em></blockquote>
-      <div class="pessoas">
-        <article class="pessoa surge">
-          <div class="topo-p"><span class="retrato"><img src="arquivos/ana.jpg" alt="Ana Celia Mauro" width="104" height="104"></span>
-            <div><span class="cargo" data-t="a_cargo">Fundadora e CEO</span><h3>Ana Celia Mauro</h3><span class="perfil">@anamellomauro</span></div></div>
-          <p data-t="a_texto">A <b>Soul Professional</b> nasceu do sonho da Ana: desenvolver produtos de alta qualidade para o mercado profissional de beleza. Advogada dedicada às questões socioambientais e defensora dos direitos dos animais, ela participa ativamente do desenvolvimento de cada fórmula.</p>
-          <ul class="destaques"><li data-t="a_d1">Fundadora</li><li data-t="a_d2">Desenvolvimento das fórmulas</li><li data-t="a_d3">Causa animal</li></ul>
-          <div class="acoes"><a class="botao b-linha" href="https://www.instagram.com/anamellomauro/" target="_blank" rel="noopener" data-t="insta_ana">Instagram da Ana <span class="seta" aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="pessoa surge d1">
-          <div class="topo-p"><span class="retrato"><img src="arquivos/glauber.jpg" alt="Glauber Serafim" width="104" height="104"></span>
-            <div><span class="cargo" data-t="g_cargo">Diretor Técnico e Artístico</span><h3>Glauber Serafim</h3><span class="perfil">@glauber_serafim</span></div></div>
-          <p data-t="g_texto">Formado em Moda e Fotografia pelo IED de Milão, tem 25 anos de carreira no Brasil e no exterior, com passagens pela Mod's Hair em Paris e pela Toni&nbsp;&amp;&nbsp;Guy em Milão. Criou a técnica Balayage Surf e lidera a área técnica e artística da marca.</p>
-          <ul class="destaques"><li data-t="g_d1">Citado pela Forbes</li><li data-t="g_d2">Semana de moda Dolce &amp; Gabbana</li><li data-t="g_d3">Balayage Surf</li></ul>
-          <div class="acoes"><a class="botao b-linha" href="https://www.instagram.com/glauber_serafim/" target="_blank" rel="noopener" data-t="insta_glauber">Instagram do Glauber <span class="seta" aria-hidden="true">→</span></a></div>
-        </article>
-      </div>
+      <div class="celular surge d2" aria-hidden="true"><div class="tela"><img src="arquivos/consultor-tela.webp" alt="" width="780" height="3052" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -700,8 +740,8 @@ var TEXTOS = {
     ab_b1: 'Shop the official store <span class="seta" aria-hidden="true">→</span>', ab_b2: "I am a professional", ab_b3: "Become a distributor",
     rolar: "Scroll", idioma_rotulo: "Language", r_cidade: "São Paulo, Brazil",
     cr1: "Formaldehyde-free", cr2: "Amazonian actives", cr3: "In more than 30 countries", cr4: "Salon quality", cr5: "Made in Brazil",
-    n1: "years in professional hair care", n1u: "years", n2: "in the best beauty salons in the world", n2u: "countries", n2v: "30+",
-    n3: "international trade shows since 2024, with ABIHPEC and ApexBrasil", n3u: "shows", n4: "markets with health registration, from the European Union to Japan", n4u: "markets",
+    n1: "in professional hair care", n1u: "years", n2: "in the best beauty salons in the world", n2u: "countries", n2v: "30+",
+    n3: "at the world's biggest beauty trade shows", n3u: "present", n3v: "Always", n4: "usage protocols in a single bottle of Amazon Liss Organic", n4u: "protocols",
     f_rotulo: "Anvisa registration", f_medalha: '<img src="arquivos/selo-grau2-en.webp" alt="Anvisa Grade 2 seal" width="420" height="418">', f_proc: "Registered straightener · Process no. 25351.442291/2021-93",
     f_titulo: "One of the few formaldehyde-free straightening brands with <em>Grade 2 registration</em> from Anvisa",
     f_texto: "<b>Amazon Liss Organic</b>, the <b>Soul Professional</b> straightener, is registered with Anvisa, Brazil's health regulatory agency, as a Grade 2 product. In this category, sales are only allowed after the agency reviews safety, efficacy and quality studies.",
@@ -733,14 +773,15 @@ var TEXTOS = {
     o_p3: "Back in Brazil, Ana combined the richness of Amazonian ingredients with the technology she had discovered in Asia. That is how <b>Soul Professional</b> was born: a company devoted to caring for the beauty and the soul of its clients.",
     o_p4: "Ana also takes great care of her own spirituality. She is a Reiki practitioner and works with crystals. That is why our formulas include essential oils, which help promote well-being and balance for the soul, while nourishing and preserving the health of hair and scalp.",
     o_assin: "<b>Soul Professional</b>: from the Amazon to Asia, caring for your hair and your soul.",
-    o_c1: "Cruelty-free", o_c2: "Tree planting with S.O.S Amazônia", o_f1: "Camellia, the flower behind the brand", o_f2: "Amazonian actives",
-    h_rotulo: "Our story", h_frase: "For care is born from the soul. <em>From care, beauty is born.</em>",
-    a_cargo: "Founder and CEO",
-    a_texto: "<b>Soul Professional</b> was born from Ana's dream: to develop high-quality products for the professional beauty market. A lawyer dedicated to socio-environmental causes and an advocate for animal rights, she takes an active part in developing every formula.",
-    a_d1: "Founder", a_d2: "Formula development", a_d3: "Animal welfare",
-    g_cargo: "Technical and Artistic Director",
-    g_texto: "A Fashion and Photography graduate from IED Milan, he has a 25-year career in Brazil and abroad, including Mod's Hair in Paris and Toni&nbsp;&amp;&nbsp;Guy in Milan. He created the Balayage Surf technique and leads the brand's technical and artistic team.",
-    g_d1: "Featured by Forbes", g_d2: "Dolce &amp; Gabbana fashion week", g_d3: "Balayage Surf",
+    se1: "Made in Brazil", se2: "Not tested on animals", se3: "Paraben free", se4: "Supporting the Amazon", o_f1: "Camellia, the flower behind the brand", o_f2: "Amazonian actives",
+    h_rotulo: "Leadership", h_frase: "For care is born from the soul. <em>From care, beauty is born.</em>",
+    a_texto: "She founded <b>Soul Professional</b> in 2016 with a dream: to bring high-quality products to the professional beauty market. A lawyer dedicated to socio-environmental causes and an advocate for animal rights, she is closely involved in developing every formula.",
+    a_texto2: "In search of the best technologies, she has travelled to more than 35 countries. She is the one who chooses the raw materials, essences and sustainably sourced essential oils that give the brand its identity.",
+    a_d1: "Founder", a_d2: "More than 35 countries visited", a_d3: "Formula development", a_d4: "Animal welfare",
+    g_cargo: "Technical and Artistic Director and Partner",
+    g_texto: "A hairstylist with a 25-year career in Brazil and abroad, he graduated in Fashion and Photography from IED Milan. He worked at Mod's Hair in Paris and at Llongueras in Barcelona, and spent five years as educator and artistic director at Toni&nbsp;&amp;&nbsp;Guy in Milan.",
+    g_texto2: "Named by Forbes among the 23 best-known hairstylists in the world, he styled the Dolce &amp; Gabbana fashion week for five years in a row and has worked with Snoop Dogg and Lenny Kravitz. Creator of the Balayage Surf technique and author of two books on visagism, he visits an average of 19 countries a year teaching courses and workshops. He has been a partner at <b>Soul Professional</b> since 2021.",
+    g_d1: "Featured by Forbes", g_d2: "Dolce &amp; Gabbana fashion week", g_d3: "Creator of Balayage Surf", g_d4: "2 books on visagism", fb_rotulo: "In Forbes", fb_titulo: "Ana Mauro and Glauber Serafim, <em>the duo leading Soul Professional</em>", fb_texto: "In 2023, Forbes featured the two partners and the brand's vision: high-quality hair products with Amazonian ingredients, combined with environmental conservation.", fb_ver: 'Read the Forbes article <span class="seta" aria-hidden="true">→</span>',
     insta_ana: 'Ana on Instagram <span class="seta" aria-hidden="true">→</span>', insta_glauber: 'Glauber on Instagram <span class="seta" aria-hidden="true">→</span>',
     m_rotulo: "Worldwide", m_titulo: "A Brazilian brand in <em>more than 30 countries</em>",
     m_texto: "Present in the best beauty salons in the world, <b>Soul Professional</b> takes Brazilian hair care to the industry's biggest trade shows, with the support of ABIHPEC and ApexBrasil.",
@@ -767,7 +808,7 @@ var TEXTOS = {
     rolar: "Desliza", idioma_rotulo: "Idioma", r_cidade: "São Paulo, Brasil",
     cr1: "Sin formol", cr2: "Activos de la Amazonía", cr3: "En más de 30 países", cr4: "Calidad de salón", cr5: "Hecho en Brasil",
     n1: "en el mercado de la cosmética capilar profesional", n1u: "años", n2: "en los mejores salones de belleza del mundo", n2u: "países", n2v: "+30",
-    n3: "internacionales desde 2024, con ABIHPEC y ApexBrasil", n3u: "ferias", n4: "con registro sanitario, de la Unión Europea a Japón", n4u: "mercados",
+    n3: "en las mayores ferias de belleza del mundo", n3u: "presente", n3v: "Siempre", n4: "de uso en un solo frasco de Amazon Liss Organic", n4u: "protocolos",
     f_rotulo: "Registro Anvisa", f_medalha: '<img src="arquivos/selo-grau2-es.webp" alt="Sello Grado 2 Anvisa" width="420" height="418">', f_proc: "Alisador registrado · Proceso n.º 25351.442291/2021-93",
     f_titulo: "Una de las pocas marcas de alisado sin formol con <em>registro Grado 2</em> en Anvisa",
     f_texto: "<b>Amazon Liss Organic</b>, el alisador de <b>Soul Professional</b>, está registrado en Anvisa, la agencia sanitaria de Brasil, como producto Grado 2. En esta categoría, la venta solo se autoriza después de que la agencia evalúa estudios de seguridad, eficacia y calidad.",
@@ -799,14 +840,15 @@ var TEXTOS = {
     o_p3: "Al regresar a Brasil, Ana unió la riqueza de los insumos de la Amazonía con la tecnología que conoció en Asia. Así nació <b>Soul Professional</b>, una empresa que se preocupa por cuidar la belleza y el alma de sus clientas.",
     o_p4: "Ana también cuida mucho su propia espiritualidad. Es practicante de reiki y trabaja con cristales. Por eso, nuestras fórmulas llevan aceites esenciales, que ayudan a promover el bienestar y el equilibrio del alma, además de nutrir y preservar la salud del cabello y del cuero cabelludo.",
     o_assin: "<b>Soul Professional</b>: de la Amazonía a Asia, cuidando tu cabello y tu alma.",
-    o_c1: "Cruelty-free", o_c2: "Plantación de árboles con S.O.S Amazônia", o_f1: "La camelia, flor del origen de la marca", o_f2: "Activos de la Amazonía",
-    h_rotulo: "Nuestra historia", h_frase: "Pues del alma nace el cuidado. <em>Del cuidado, nace la belleza.</em>",
-    a_cargo: "Fundadora y CEO",
-    a_texto: "<b>Soul Professional</b> nació del sueño de Ana: desarrollar productos de alta calidad para el mercado profesional de la belleza. Abogada dedicada a las causas socioambientales y defensora de los derechos de los animales, participa activamente en el desarrollo de cada fórmula.",
-    a_d1: "Fundadora", a_d2: "Desarrollo de fórmulas", a_d3: "Causa animal",
-    g_cargo: "Director Técnico y Artístico",
-    g_texto: "Formado en Moda y Fotografía en el IED de Milán, tiene 25 años de carrera en Brasil y en el exterior, con paso por Mod's Hair en París y Toni&nbsp;&amp;&nbsp;Guy en Milán. Creó la técnica Balayage Surf y lidera el área técnica y artística de la marca.",
-    g_d1: "Citado por Forbes", g_d2: "Semana de la moda Dolce &amp; Gabbana", g_d3: "Balayage Surf",
+    se1: "Hecho en Brasil", se2: "No testado en animales", se3: "Sin parabenos", se4: "Apoyo a la Amazonía", o_f1: "La camelia, flor del origen de la marca", o_f2: "Activos de la Amazonía",
+    h_rotulo: "Quién está al frente", h_frase: "Pues del alma nace el cuidado. <em>Del cuidado, nace la belleza.</em>",
+    a_texto: "Fundó <b>Soul Professional</b> en 2016 con un sueño: llevar productos de alta calidad al mercado profesional de la belleza. Abogada dedicada a las causas socioambientales y defensora de los derechos de los animales, participa de cerca en el desarrollo de cada fórmula.",
+    a_texto2: "En busca de las mejores tecnologías, ya recorrió más de 35 países. Es ella quien elige las materias primas, las esencias y los aceites esenciales de origen sostenible que dan identidad a la marca.",
+    a_d1: "Fundadora", a_d2: "Más de 35 países visitados", a_d3: "Desarrollo de fórmulas", a_d4: "Causa animal",
+    g_cargo: "Director técnico y artístico y socio",
+    g_texto: "Hairstylist con 25 años de carrera en Brasil y en el exterior, formado en Moda y Fotografía en el IED de Milán. Trabajó en Mod's Hair, en París, y en Llongueras, en Barcelona, y pasó cinco años como formador y director artístico de Toni&nbsp;&amp;&nbsp;Guy, en Milán.",
+    g_texto2: "Citado por Forbes entre los 23 hairstylists más conocidos del mundo, firmó durante cinco años seguidos la semana de la moda de Dolce &amp; Gabbana y ya atendió a Snoop Dogg y Lenny Kravitz. Creador de la técnica Balayage Surf y autor de dos libros de visagismo, visita en promedio 19 países al año con cursos y workshops. Es socio de <b>Soul Professional</b> desde 2021.",
+    g_d1: "Citado por Forbes", g_d2: "Semana de la moda Dolce &amp; Gabbana", g_d3: "Creador del Balayage Surf", g_d4: "2 libros de visagismo", fb_rotulo: "En Forbes", fb_titulo: "Ana Mauro y Glauber Serafim, <em>el dúo al frente de Soul Professional</em>", fb_texto: "En 2023, Forbes presentó a los dos socios y la visión de la marca: productos capilares de alta calidad con ingredientes de la Amazonía, unidos a la conservación ambiental.", fb_ver: 'Leer el artículo en Forbes <span class="seta" aria-hidden="true">→</span>',
     insta_ana: 'Instagram de Ana <span class="seta" aria-hidden="true">→</span>', insta_glauber: 'Instagram de Glauber <span class="seta" aria-hidden="true">→</span>',
     m_rotulo: "En el mundo", m_titulo: "Una marca brasileña en <em>más de 30 países</em>",
     m_texto: "Presente en los mejores salones de belleza del mundo, <b>Soul Professional</b> lleva la cosmética capilar brasileña a las mayores ferias del sector, con el apoyo de ABIHPEC y ApexBrasil.",
@@ -944,7 +986,7 @@ var PAISES = [
     demoRes.classList.toggle('pronto', demoPasso === DEMO[idioma].length - 1);
   }
   function demoAvancar() { demoPasso = (demoPasso + 1) % DEMO.pt.length; demoMostrar(); demoTimer = setTimeout(demoAvancar, demoPasso === DEMO.pt.length - 1 ? 3600 : 2000); }
-  if (!calmo) quandoVisivel([document.getElementById('demo')], function () { demoMostrar(); demoTimer = setTimeout(demoAvancar, 2000); }, { threshold: 0.4 });
+  if (!calmo && document.getElementById('demo')) quandoVisivel([document.getElementById('demo')], function () { demoMostrar(); demoTimer = setTimeout(demoAvancar, 2000); }, { threshold: 0.4 });
 
   // idiomas
   var originais = {};
@@ -958,7 +1000,7 @@ var PAISES = [
     });
     document.querySelectorAll('[data-idioma]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-idioma') === novo)); });
     montarLista();
-    if (demoTimer) demoMostrar(); else { var p0 = DEMO[novo][0]; document.getElementById('demo-pergunta').textContent = p0[0];
+    if (!document.getElementById('demo')) {} else if (demoTimer) demoMostrar(); else { var p0 = DEMO[novo][0]; document.getElementById('demo-pergunta').textContent = p0[0];
       document.getElementById('demo-opcoes').innerHTML = p0[1].map(function (t, i) { return '<span' + (i === p0[2] ? ' class="sel"' : '') + '>' + t + '</span>'; }).join(''); }
     try { localStorage.setItem('soul-idioma', novo); } catch (e) {}
   }
