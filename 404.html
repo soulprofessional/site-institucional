@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Soul Professional: cosméticos capilares profissionais sem formol, com ativos da Amazônia. Presente em 34 países. Conheça as linhas e compre na loja oficial.">
-<meta property="og:title" content="Soul Professional | Cosméticos Capilares Profissionais">
-<meta property="og:description" content="Soul Professional: cosméticos capilares profissionais sem formol, com ativos da Amazônia. Presente em 34 países. Conheça as linhas e compre na loja oficial.">
+<meta name="description" content="Produtos Soul Professional para cabelo: shampoo, máscara, leave-in e óleo com ativos da Amazônia, sem formol e cruelty-free. Compre na loja oficial.">
+<meta property="og:title" content="Soul Professional | Shampoo e cosméticos capilares sem formol">
+<meta property="og:description" content="Produtos Soul Professional para cabelo: shampoo, máscara, leave-in e óleo com ativos da Amazônia, sem formol e cruelty-free. Compre na loja oficial.">
 <meta property="og:image" content="https://www.soulprofessional.com.br/arquivos/abertura.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="arquivos/icone-so.png">
 <link rel="apple-touch-icon" href="arquivos/icone-so.png">
 <link rel="canonical" href="https://www.soulprofessional.com.br/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Soul Professional", "url": "https://www.soulprofessional.com.br/", "logo": "https://www.soulprofessional.com.br/arquivos/logo-areia.png", "description": "Marca brasileira de cosméticos capilares profissionais, presente nos melhores salões do Brasil e do mundo.", "email": "contato@soulprofessional.com.br", "telephone": "+55 11 99222-6944", "address": {"@type": "PostalAddress", "streetAddress": "Rua Sena Madureira, 1355, Bloco 1", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04021-051", "addressCountry": "BR"}, "sameAs": ["https://lojasoulprofessional.com.br/", "https://www.instagram.com/soulprofessionals", "https://g.page/r/CXenuItdw9rBEBM"]}</script>
-<title>Soul Professional | Cosméticos Capilares Profissionais</title>
+<title>Soul Professional | Shampoo e cosméticos capilares sem formol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300&display=swap">
 <style>
@@ -39,6 +39,7 @@ p { margin: 0; }
 b { font-weight: 600; }
 .faixa { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .miolo { max-width: 1240px; margin: 0 auto; padding-left: calc(var(--gutter) - 16px); padding-right: calc(var(--gutter) - 16px); }
+.miolo.faixa { padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + var(--gutter) - 16px); padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + var(--gutter) - 16px); }
 .rotulo { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--areia); outline-offset: 3px; }
 .claro a:focus-visible, .claro button:focus-visible { outline-color: var(--preto); }
@@ -82,14 +83,27 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .idiomas button:hover { opacity: 1; }
 .idiomas button[aria-pressed="true"] { opacity: 1; border-color: rgba(255,255,255,.6); }
 .topo .botao { min-height: 42px; padding: 10px 18px; }
-@media (max-width: 1080px) { .topo nav { display: none; } .topo .idiomas { margin-left: auto; } }
+.menu-botao { display: none; background: transparent; border: 0; color: inherit; width: 44px; height: 44px; padding: 10px; cursor: pointer; flex-direction: column; justify-content: center; gap: 6px; }
+.menu-botao span { display: block; height: 1.5px; background: currentColor; transition: transform .3s var(--suave), opacity .3s; }
+.topo.aberto .menu-botao span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.topo.aberto .menu-botao span:nth-child(2) { opacity: 0; }
+.topo.aberto .menu-botao span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.topo nav .so-movel { display: none; }
+@media (max-width: 1080px) {
+  .topo nav { display: none; } .topo .idiomas { margin-left: auto; } .menu-botao { display: flex; }
+  .topo.aberto { background: var(--verde); }
+  .topo.aberto nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--verde); padding: 8px calc(max(16px, env(safe-area-inset-left, 0px)) + var(--gutter) - 16px) 24px; max-height: calc(100vh - 72px); overflow-y: auto; }
+  .topo.aberto nav a { font-size: 15px; padding-block: 14px; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .topo.aberto nav a::after { display: none; }
+  .topo nav .so-movel { display: block; font-weight: 600; }
+}
 @media (max-width: 480px) { .topo .logo img { width: 118px; } .topo .botao { display: none; } }
 
 /* abertura */
 .abertura { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; color: var(--branco); overflow: hidden; background: var(--preto); }
 .abertura .fundo { position: absolute; inset: -6% 0 0; background-size: cover; background-position: 62% 30%; will-change: transform; }
 .abertura .fundo video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; display: block; }
-.abertura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(29,29,27,.78) 0%, rgba(29,29,27,.45) 45%, rgba(29,29,27,.05) 75%), linear-gradient(0deg, rgba(29,29,27,.55), transparent 45%); }
+.abertura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(29,29,27,.84) 0%, rgba(29,29,27,.58) 45%, rgba(29,29,27,.08) 75%), linear-gradient(0deg, rgba(29,29,27,.55), transparent 45%); }
 .abertura .miolo { position: relative; z-index: 1; width: 100%; padding-block: 140px clamp(56px, 9vw, 104px); display: flex; flex-direction: column; gap: 26px; }
 .abertura .rotulo { color: var(--areia); }
 .abertura h1 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 300; letter-spacing: -.02em; max-width: 12ch; }
@@ -124,21 +138,48 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .numeros .item { padding: 32px 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .numeros .valor { font-size: clamp(44px, 5.6vw, 72px); font-weight: 300; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .numeros .valor small { font-size: .38em; font-weight: 500; letter-spacing: 0; color: var(--ink-accent); margin-left: 6px; }
+.numeros .valor .palavra { font-size: .6em; }
+.numeros .valor .palavra + small { display: block; margin: 6px 0 0; }
 .numeros .item p { color: var(--ink-soft); font-size: 15px; line-height: 1.55; max-width: 24ch; }
 @media (max-width: 760px) { .numeros .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; } }
 
 /* sem formol, sobre os fios */
 .formol { position: relative; color: var(--branco); overflow: hidden; background: var(--verde-escuro); }
 .formol .fundo { position: absolute; inset: -12% 0; background-size: cover; background-position: center; will-change: transform; }
-.formol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(93,97,75,.96) 0%, rgba(93,97,75,.82) 50%, rgba(93,97,75,.35) 100%); }
-.formol .miolo { position: relative; z-index: 1; padding-block: clamp(72px, 10vw, 140px); display: flex; flex-direction: column; gap: 28px; }
+.formol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(93,97,75,.95) 0%, rgba(93,97,75,.86) 55%, rgba(93,97,75,.6) 100%); }
+.formol .miolo { position: relative; z-index: 1; padding-block: clamp(72px, 10vw, 140px); display: flex; flex-direction: column; gap: clamp(56px, 8vw, 104px); }
 .formol .rotulo { color: var(--areia); }
-.formol h2 { font-size: clamp(56px, 12vw, 168px); font-weight: 900; letter-spacing: -.03em; line-height: .9; overflow-wrap: anywhere; }
-.formol p.texto { font-size: clamp(17px, 1.7vw, 21px); max-width: 50ch; }
-.selos { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
-.selos li { border: 1px solid rgba(255,255,255,.55); padding: 10px 18px; font-weight: 500; font-size: 15px; transition: background .3s, color .3s; }
-.selos li:hover { background: var(--branco); color: var(--preto); }
-.selos li.amazon { background: var(--preto); border-color: var(--preto); color: var(--areia); }
+.anvisa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+@media (max-width: 860px) { .anvisa { grid-template-columns: 1fr; } }
+.selo-area { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.selo-area .medalha img { width: clamp(220px, 26vw, 340px); height: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+.selo-area .micro { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--areia); text-align: center; max-width: 34ch; line-height: 1.6; }
+.anvisa-texto { display: flex; flex-direction: column; gap: 22px; }
+.formol h2 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 300; line-height: 1.12; }
+.formol h2 em { font-style: normal; font-weight: 700; }
+.formol p.texto { font-size: clamp(17px, 1.5vw, 20px); max-width: 52ch; }
+.garantias { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.garantias li { background: var(--branco); color: var(--preto); padding: 10px 18px; font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+.mercados { border-top: 1px solid rgba(255,255,255,.45); padding-top: clamp(40px, 5vw, 64px); display: flex; flex-direction: column; gap: 36px; }
+.cabeca-m { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 14px clamp(32px, 6vw, 88px); align-items: end; }
+.cabeca-m .rotulo { grid-column: 1 / -1; }
+.cabeca-m h3 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 300; line-height: 1.12; }
+.cabeca-m h3 em { font-style: normal; font-weight: 700; }
+.cabeca-m p { font-size: clamp(16px, 1.4vw, 19px); max-width: 48ch; }
+@media (max-width: 860px) { .cabeca-m { grid-template-columns: 1fr; } }
+.lista-mercados { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .lista-mercados { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lista-mercados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lista-mercados li { display: flex; flex-direction: column; gap: 10px; min-height: 168px; padding: 20px; border: 1px solid rgba(255,255,255,.55); background: rgba(29,29,27,.14); transition: background .3s, color .3s; }
+.lista-mercados li:hover { background: var(--branco); color: var(--preto); }
+.lista-mercados .bandeira { width: 48px; height: 36px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.lista-mercados .globo { width: 36px; height: 36px; border-radius: 0; box-shadow: none; color: var(--areia); }
+.lista-mercados .marca-amz { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: #ff9900; line-height: 36px; }
+.lista-mercados .n { font-size: 12px; font-weight: 600; letter-spacing: .2em; color: var(--areia); }
+.lista-mercados li:hover .n { color: var(--verde); }
+.lista-mercados b { font-size: clamp(22px, 2vw, 28px); font-weight: 500; line-height: 1.1; margin-top: auto; }
+.lista-mercados small { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.lista-mercados li.amazon { background: var(--preto); border-color: var(--preto); color: var(--areia); }
 
 /* linhas: tipografia grande, miniatura pequena embaixo */
 .linhas { padding-block: clamp(72px, 10vw, 128px); }
@@ -204,13 +245,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 860px) { .origem .grade { grid-template-columns: 1fr; } }
 .origem .fotos { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .origem .fotos figure { margin: 0; }
-.origem .fotos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.origem .fotos img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .origem .fotos figure:last-child { transform: translateY(48px); }
 .origem figcaption { font-size: 13px; color: var(--grafite); margin-top: 8px; letter-spacing: .04em; }
 .origem .rotulo { color: var(--verde); }
 .origem h2 { font-size: clamp(32px, 4.2vw, 52px); font-weight: 300; margin: 14px 0 22px; }
 .origem h2 em { font-style: italic; color: var(--verde); }
-.origem .texto { display: flex; flex-direction: column; gap: 16px; color: var(--grafite); }
+.origem .texto { display: flex; flex-direction: column; gap: 16px; color: var(--grafite);  font-size: clamp(17px, 1.35vw, 19px); }
+.origem .grade { grid-template-columns: 5fr 6fr; }
+@media (max-width: 860px) { .origem .grade { grid-template-columns: 1fr; } }
+.origem .assinatura { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--verde); font-size: clamp(21px, 2vw, 26px); font-weight: 300; font-style: italic; line-height: 1.35; color: var(--preto); }
+.origem .assinatura b { font-style: normal; font-weight: 600; color: var(--verde); }
+.origem .compromissos { margin-top: 22px; }
+@media (min-width: 861px) { .origem .grade { align-items: stretch; } .origem .fotos figure { display: flex; flex-direction: column; } .origem .fotos img { flex: 1 1 auto; height: 0; min-height: 360px; aspect-ratio: auto; } }
 .compromissos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .compromissos span { background: var(--branco); color: var(--preto); font-size: 14px; font-weight: 500; padding: 8px 14px; }
 
@@ -327,6 +374,31 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
   .flutuante { transform: none; opacity: 1; }
   .mapa .ponto { transform: scale(1); }
 }
+
+/* escolha de idioma: aviso na primeira visita e botão fixo */
+.idioma-pop { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(29,29,27,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity .45s var(--suave); }
+.idioma-pop.aberto { opacity: 1; }
+.idioma-pop[hidden] { display: none; }
+.idioma-pop .caixa { position: relative; width: min(560px, 100%); background: var(--verde-escuro); color: var(--branco); padding: clamp(28px, 5vw, 48px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateY(24px) scale(.97); transition: transform .6s var(--suave); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.idioma-pop.aberto .caixa { transform: none; }
+.idioma-pop .logo-pop { width: 132px; height: auto; }
+.idioma-pop .globo-pop svg { width: 40px; height: 40px; color: var(--areia); animation: gira 14s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.idioma-pop h2 { display: flex; flex-direction: column; gap: 4px; font-size: clamp(22px, 3vw, 28px); font-weight: 300; }
+.idioma-pop h2 span + span { font-size: .62em; color: var(--areia); letter-spacing: .04em; }
+.idioma-pop .ops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 6px; }
+@media (max-width: 520px) { .idioma-pop .ops { grid-template-columns: 1fr; } }
+.idioma-pop .ops button { display: flex; flex-direction: column; gap: 4px; align-items: center; padding: 18px 10px; background: transparent; color: var(--branco); border: 1px solid rgba(255,255,255,.55); cursor: pointer; font-family: var(--sans); transition: background .3s, color .3s, transform .3s var(--suave); }
+.idioma-pop .ops button b { font-size: 18px; font-weight: 600; }
+.idioma-pop .ops button small { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.idioma-pop .ops button:hover, .idioma-pop .ops button.sugerido { background: var(--branco); color: var(--preto); }
+.idioma-pop .ops button:hover { transform: translateY(-2px); }
+.idioma-pop .fechar-pop { position: absolute; top: 8px; right: 10px; width: 40px; height: 40px; background: transparent; border: 0; color: var(--areia); font-size: 28px; line-height: 1; cursor: pointer; }
+.idioma-flutua { position: fixed; z-index: 40; left: max(18px, env(safe-area-inset-left, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--branco); color: var(--preto); border: 0; cursor: pointer; font: 600 13px/1 var(--sans); letter-spacing: .1em; box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: transform .3s var(--suave); }
+.idioma-flutua:hover { transform: translateY(-2px); }
+.idioma-flutua svg { width: 20px; height: 20px; color: var(--verde); }
+.idioma-flutua small { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--grafite); }
+@media (max-width: 520px) { .idioma-flutua small { display: none; } }
 </style>
 
 </head>
@@ -336,7 +408,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
 <header class="topo faixa" id="topo">
   <div class="miolo">
     <a class="logo" href="#inicio" aria-label="Soul Professional"><img src="arquivos/logo-areia.png" alt="Soul Professional" width="156" height="40"></a>
-    <nav aria-label="Seções">
+    <nav aria-label="Seções" id="menu-secoes">
       <a href="#linhas" data-t="nav_linhas">Linhas</a>
       <a href="#teste" data-t="nav_teste">Teste do cabelo</a>
       <a href="#sem-formol" data-t="nav_formol">Sem formol</a>
@@ -344,6 +416,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
       <a href="#mundo" data-t="nav_mundo">No mundo</a>
       <a href="#profissionais" data-t="nav_prof">Profissionais</a>
       <a href="#contato" data-t="nav_contato">Contato</a>
+      <a class="so-movel" href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a>
     </nav>
     <div class="idiomas" role="group" aria-label="Idioma">
       <button type="button" data-idioma="pt" aria-pressed="true">PT</button>
@@ -351,6 +424,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
       <button type="button" data-idioma="es" aria-pressed="false">ES</button>
     </div>
     <a class="botao b-branco" href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a>
+    <button type="button" class="menu-botao" aria-label="Menu" aria-expanded="false" aria-controls="menu-secoes"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -369,19 +443,40 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
         <a class="botao b-vazado" href="#distribuidores" data-t="ab_b3">Quero ser distribuidor</a>
       </div>
     </div>
-    <a class="rolar" href="#numeros"><b data-t="rolar" style="font-weight:inherit">Role</b><span></span></a>
+    <a class="rolar" href="#origem"><b data-t="rolar" style="font-weight:inherit">Role</b><span></span></a>
   </section>
 
   <div class="corrida" aria-hidden="true"><div class="trilho">
-    <span>Sem formol</span><span>Cruelty-free</span><span>Ativos da Amazônia</span><span>Presente em 34 países</span><span>Qualidade de salão</span><span>Feito no Brasil</span>
-    <span>Sem formol</span><span>Cruelty-free</span><span>Ativos da Amazônia</span><span>Presente em 34 países</span><span>Qualidade de salão</span><span>Feito no Brasil</span>
+    <span data-t="cr1">Sem formol</span><span>Cruelty-free</span><span data-t="cr2">Ativos da Amazônia</span><span data-t="cr3">Mais de 30 países</span><span data-t="cr4">Qualidade de salão</span><span data-t="cr5">Feito no Brasil</span>
+    <span data-t="cr1">Sem formol</span><span>Cruelty-free</span><span data-t="cr2">Ativos da Amazônia</span><span data-t="cr3">Mais de 30 países</span><span data-t="cr4">Qualidade de salão</span><span data-t="cr5">Feito no Brasil</span>
   </div></div>
+
+  <section class="origem faixa claro" id="origem" aria-labelledby="titulo-origem">
+    <div class="miolo grade">
+      <div class="fotos">
+        <figure class="surge"><img src="arquivos/camelia.jpg" alt="Flor de camélia com gotas de óleo" width="900" height="1125" loading="lazy"><figcaption data-t="o_f1">A camélia, flor da origem da marca</figcaption></figure>
+        <figure class="surge d2"><img src="arquivos/amazonia.jpg" alt="Cupuaçu, açaí e manteiga natural" width="900" height="1125" loading="lazy"><figcaption data-t="o_f2">Ativos da Amazônia</figcaption></figure>
+      </div>
+      <div>
+        <span class="rotulo surge" data-t="o_rotulo">Da origem às fórmulas</span>
+        <h2 id="titulo-origem" class="surge d1" data-t="o_titulo">A história da <em>Soul Professional</em></h2>
+        <div class="texto surge d2">
+          <p data-t="o_p1">Antes de fundar a <b>Soul Professional</b>, em 2016, nossa fundadora, <b>Ana Celia Mauro</b>, foi a Singapura estudar nos melhores hair spas do mundo. Ela queria entender melhor os insumos mais valiosos do planeta para cosméticos capilares.</p>
+          <p data-t="o_p2">Foi lá que se apaixonou pelo lendário óleo de camélia do Japão, ingrediente usado há muitos anos pelas gueixas para cuidar dos cabelos.</p>
+          <p data-t="o_p3">Ao voltar ao Brasil, Ana uniu a riqueza dos insumos da Amazônia à tecnologia que conheceu na Ásia. Assim nasceu a <b>Soul Professional</b>, uma empresa que se preocupa em cuidar da beleza e da alma de suas clientes.</p>
+          <p data-t="o_p4">Ana também cuida muito da própria espiritualidade. Ela é reikiana e trabalha com cristais. Por isso, nossas composições levam óleos essenciais, que ajudam a promover bem-estar e o equilíbrio da alma, além de nutrir e preservar a saúde dos cabelos e do couro cabeludo.</p>
+        </div>
+        <p class="assinatura surge d3" data-t="o_assin"><b>Soul Professional</b>: da Amazônia à Ásia, cuidando do seu cabelo e da sua alma.</p>
+        <div class="compromissos surge d3"><span data-t="o_c1">Cruelty-free</span><span data-t="o_c2">Plantio de árvores com a S.O.S Amazônia</span></div>
+      </div>
+    </div>
+  </section>
 
   <section class="numeros faixa claro" id="numeros" aria-label="Soul Professional em números">
     <div class="miolo">
       <div class="grade">
-        <div class="item surge"><span class="valor"><span data-conta="11">11</span><small data-t="n1u">anos</small></span><p data-t="n1">de mercado em cosméticos capilares profissionais</p></div>
-        <div class="item surge d1"><span class="valor"><span data-conta="34">34</span><small data-t="n2u">países</small></span><p data-t="n2">com a Soul Professional presente</p></div>
+        <div class="item surge"><span class="valor"><span data-conta="10">10</span><small data-t="n1u">anos</small></span><p data-t="n1">de mercado em cosméticos capilares profissionais</p></div>
+        <div class="item surge d1"><span class="valor"><span data-t="n2v">+30</span><small data-t="n2u">países</small></span><p data-t="n2">nos melhores salões de beleza do mundo</p></div>
         <div class="item surge d2"><span class="valor"><span data-conta="6">6</span><small data-t="n3u">feiras</small></span><p data-t="n3">internacionais desde 2024, com a ABIHPEC e a ApexBrasil</p></div>
         <div class="item surge d3"><span class="valor"><span data-conta="5">5</span><small data-t="n4u">mercados</small></span><p data-t="n4">com registro sanitário, da União Europeia ao Japão</p></div>
       </div>
@@ -391,12 +486,33 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
   <section class="formol" id="sem-formol" aria-labelledby="titulo-formol">
     <div class="fundo" data-paralaxe="0.18" style="background-image:url('arquivos/fios.jpg')"></div>
     <div class="miolo faixa">
-      <span class="rotulo surge" data-t="f_rotulo">Registros internacionais</span>
-      <h2 id="titulo-formol" class="surge d1" data-t="f_titulo">SEM<br>FORMOL</h2>
-      <p class="texto surge d2" data-t="f_texto">Registrar cosméticos nos mercados mais exigentes do mundo exige tempo, testes e investimento. A <b>Soul Professional</b> fez esse caminho para levar o selo sem formol na fórmula, um diferencial raro no alisamento capilar.</p>
-      <ul class="selos surge d3">
-        <li data-t="s1">União Europeia</li><li data-t="s2">Estados Unidos</li><li data-t="s3">Brasil</li><li data-t="s4">América Latina</li><li data-t="s5">Japão</li><li class="amazon" data-t="s6">Venda liberada na Amazon</li>
-      </ul>
+      <div class="anvisa">
+        <div class="selo-area surge">
+          <span class="medalha" data-t="f_medalha"><img src="arquivos/selo-grau2-pt.webp" alt="Selo Grau 2 Anvisa" width="420" height="418" loading="lazy"></span>
+          <span class="micro" data-t="f_proc">Alisante registrado · Processo nº 25351.442291/2021-93</span>
+        </div>
+        <div class="anvisa-texto">
+          <span class="rotulo surge" data-t="f_rotulo">Registro Anvisa</span>
+          <h2 id="titulo-formol" class="surge d1" data-t="f_titulo">Uma das poucas marcas de alisamento sem formol com <em>registro Grau 2</em> na Anvisa</h2>
+          <p class="texto surge d2" data-t="f_texto">O <b>Amazon Liss Organic</b>, alisante da <b>Soul Professional</b>, é registrado na Anvisa como produto Grau 2. Nessa categoria, a venda só é liberada depois que a agência avalia estudos de segurança, eficácia e qualidade.</p>
+          <ul class="garantias surge d3"><li data-t="f_g1">Sem formol</li><li data-t="f_g2">Segurança e eficácia avaliadas pela Anvisa</li></ul>
+        </div>
+      </div>
+      <div class="mercados">
+        <div class="cabeca-m surge">
+          <span class="rotulo" data-t="m2_rotulo">Registros internacionais</span>
+          <h3 data-t="m2_titulo">Registro sanitário nos mercados <em>mais exigentes do mundo</em></h3>
+          <p data-t="m2_texto">Registrar cosméticos nesses mercados exige tempo, testes e investimento. A <b>Soul Professional</b> fez esse caminho.</p>
+        </div>
+        <ol class="lista-mercados">
+          <li class="surge"><img class="bandeira" src="arquivos/bandeiras/eu.svg" alt="" width="48" height="36"><b data-t="s1">União Europeia</b><small data-t="m_reg">Registro sanitário</small></li>
+          <li class="surge d1"><img class="bandeira" src="arquivos/bandeiras/us.svg" alt="" width="48" height="36"><b data-t="s2">Estados Unidos</b><small data-t="m_reg">Registro sanitário</small></li>
+          <li class="surge d2"><img class="bandeira" src="arquivos/bandeiras/jp.svg" alt="" width="48" height="36"><b data-t="s5">Japão</b><small data-t="m_reg">Registro sanitário</small></li>
+          <li class="surge d3"><svg class="bandeira globo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="4.6" ry="10.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 12h21M3.4 6.5h17.2M3.4 17.5h17.2" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><b data-t="s4">América Latina</b><small data-t="m_reg">Registro sanitário</small></li>
+          <li class="surge"><img class="bandeira" src="arquivos/bandeiras/br.svg" alt="" width="48" height="36"><b data-t="s3">Brasil</b><small data-t="m_br">Anvisa · Grau&nbsp;2</small></li>
+          <li class="amazon surge d1"><b data-t="m_amz">Amazon</b><small data-t="s6">Venda liberada na Amazon</small></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -459,24 +575,6 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
     </div>
   </section>
 
-  <section class="origem faixa claro" aria-labelledby="titulo-origem">
-    <div class="miolo grade">
-      <div class="fotos">
-        <figure class="surge"><img src="arquivos/camelia.jpg" alt="Flor de camélia com gotas de óleo" width="900" height="1125" loading="lazy"><figcaption data-t="o_f1">A camélia, flor da origem da marca</figcaption></figure>
-        <figure class="surge d2"><img src="arquivos/amazonia.jpg" alt="Cupuaçu, açaí e manteiga natural" width="900" height="1125" loading="lazy"><figcaption data-t="o_f2">Ativos da Amazônia</figcaption></figure>
-      </div>
-      <div>
-        <span class="rotulo surge" data-t="o_rotulo">Da origem às fórmulas</span>
-        <h2 id="titulo-origem" class="surge d1" data-t="o_titulo">De Singapura <em>à Amazônia</em></h2>
-        <div class="texto surge d2">
-          <p data-t="o_p1">Em suas viagens, a fundadora <b>Ana Celia Mauro</b> conheceu em Singapura alguns dos melhores spas de cabelo do mundo e se encantou pelo óleo de camélia, ingrediente lendário usado por gueixas.</p>
-          <p data-t="o_p2">Depois de uma longa pesquisa, encontrou na Amazônia os insumos ideais para nutrir e preservar a saúde dos cabelos e do couro cabeludo, com pouca química: <b>manteigas amazônicas, proteínas e aminoácidos</b>.</p>
-          <div class="compromissos"><span data-t="o_c1">Cruelty-free</span><span data-t="o_c2">Plantio de árvores com a S.O.S Amazônia</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="historia faixa" id="historia" aria-labelledby="titulo-historia">
     <div class="miolo">
       <span class="rotulo surge" style="color:var(--ink-accent)" data-t="h_rotulo">Nossa história</span>
@@ -503,8 +601,8 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
   <section class="mundo faixa" id="mundo" aria-labelledby="titulo-mundo">
     <div class="miolo">
       <div class="topo-m">
-        <div><span class="rotulo surge" data-t="m_rotulo">No mundo</span><h2 id="titulo-mundo" class="surge d1" data-t="m_titulo">Uma marca brasileira presente em <em>34 países</em></h2></div>
-        <p class="apoio surge d2" data-t="m_texto">A <b>Soul Professional</b> leva a cosmética capilar brasileira às maiores feiras do setor, com o apoio da ABIHPEC e da ApexBrasil.</p>
+        <div><span class="rotulo surge" data-t="m_rotulo">No mundo</span><h2 id="titulo-mundo" class="surge d1" data-t="m_titulo">Uma marca brasileira em <em>mais de 30 países</em></h2></div>
+        <p class="apoio surge d2" data-t="m_texto">Presente nos melhores salões de beleza do mundo, a <b>Soul Professional</b> leva a cosmética capilar brasileira às maiores feiras do setor, com o apoio da ABIHPEC e da ApexBrasil.</p>
       </div>
       <div class="mapa" id="mapa"><svg id="mapa-svg" role="img" aria-label="Mapa-múndi com os países onde a Soul Professional está presente"></svg><div class="balao" id="balao"></div></div>
       <p class="dica" data-t="m_dica">Toque ou passe o mouse sobre um ponto para ver o país.</p>
@@ -557,6 +655,20 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
   </section>
 </main>
 
+<div class="idioma-pop" id="idioma-pop" role="dialog" aria-modal="true" aria-labelledby="idioma-pop-titulo" hidden>
+  <div class="caixa">
+    <img class="logo-pop" src="arquivos/logo-areia.png" alt="Soul Professional" width="156" height="40">
+    <span class="globo-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4.4" ry="10" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 12h20M3.8 7h16.4M3.8 17h16.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    <h2 id="idioma-pop-titulo"><span lang="pt-BR">Escolha o idioma</span><span lang="en">Choose your language</span><span lang="es">Elige tu idioma</span></h2>
+    <div class="ops">
+      <button type="button" data-idioma="pt" lang="pt-BR"><b>Português</b><small>Brasil</small></button>
+      <button type="button" data-idioma="en" lang="en"><b>English</b><small>International</small></button>
+      <button type="button" data-idioma="es" lang="es"><b>Español</b><small>Latinoamérica</small></button>
+    </div>
+    <button type="button" class="fechar-pop" aria-label="Fechar / Close / Cerrar">×</button>
+  </div>
+</div>
+<button type="button" class="idioma-flutua" id="idioma-flutua" aria-haspopup="dialog" aria-label="Idioma · Language · Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4.4" ry="10" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 12h20M3.8 7h16.4M3.8 17h16.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span id="idioma-atual">PT</span><small data-t="idioma_rotulo">Idioma</small></button>
 <a class="flutuante" href="https://wa.me/5511992226944" target="_blank" rel="noopener" aria-label="WhatsApp Soul Professional">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
   WhatsApp
@@ -567,7 +679,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
     <div class="grade">
       <div><img src="arquivos/logo-areia.png" alt="Soul Professional" width="168" height="43"><p class="assinatura" data-t="assinatura">Cuidando da sua beleza e alma.</p></div>
       <div><h4 data-t="r_marca">A marca</h4><ul><li><a href="#linhas" data-t="nav_linhas">Linhas</a></li><li><a href="#sem-formol" data-t="nav_formol">Sem formol</a></li><li><a href="#historia" data-t="nav_historia">Nossa história</a></li><li><a href="#mundo" data-t="nav_mundo">No mundo</a></li><li><a href="#profissionais" data-t="nav_prof">Profissionais</a></li><li><a href="#distribuidores" data-t="d_rotulo">Distribuidores</a></li></ul></div>
-      <div><h4 data-t="r_contato">Contato</h4><ul><li><a href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a></li><li><a href="https://wa.me/5511992226944" target="_blank" rel="noopener">WhatsApp (11) 99222-6944</a></li><li>contato@soulprofessional.com.br</li><li><a href="https://www.instagram.com/soulprofessionals/" target="_blank" rel="noopener">Instagram @soulprofessionals</a></li><li>São Paulo, Brasil</li></ul></div>
+      <div><h4 data-t="r_contato">Contato</h4><ul><li><a href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a></li><li><a href="https://wa.me/5511992226944" target="_blank" rel="noopener">WhatsApp (11) 99222-6944</a></li><li>contato@soulprofessional.com.br</li><li><a href="https://www.instagram.com/soulprofessionals/" target="_blank" rel="noopener">Instagram @soulprofessionals</a></li><li data-t="r_cidade">São Paulo, Brasil</li></ul></div>
     </div>
     <div class="fim"><span>Soul Professional</span><span>Português · English · Español</span></div>
   </div>
@@ -586,11 +698,17 @@ var TEXTOS = {
     ab_titulo: '<span class="p">Caring</span> <span class="p" style="animation-delay:.08s">for</span> <span class="p" style="animation-delay:.16s">your</span> <span class="p" style="animation-delay:.24s"><em>beauty</em></span> <span class="p" style="animation-delay:.32s">and</span> <span class="p" style="animation-delay:.40s"><em>soul.</em></span>',
     ab_lead: "<b>Soul Professional</b> formulas with Amazonian actives, for the salon and for your routine at home: shine, touch, softness and movement in every strand.",
     ab_b1: 'Shop the official store <span class="seta" aria-hidden="true">→</span>', ab_b2: "I am a professional", ab_b3: "Become a distributor",
-    rolar: "Scroll",
-    n1: "years in professional hair care", n1u: "years", n2: "countries with Soul Professional", n2u: "countries",
+    rolar: "Scroll", idioma_rotulo: "Language", r_cidade: "São Paulo, Brazil",
+    cr1: "Formaldehyde-free", cr2: "Amazonian actives", cr3: "In more than 30 countries", cr4: "Salon quality", cr5: "Made in Brazil",
+    n1: "years in professional hair care", n1u: "years", n2: "in the best beauty salons in the world", n2u: "countries", n2v: "30+",
     n3: "international trade shows since 2024, with ABIHPEC and ApexBrasil", n3u: "shows", n4: "markets with health registration, from the European Union to Japan", n4u: "markets",
-    f_rotulo: "International registrations", f_titulo: "FORMALDEHYDE<br>FREE",
-    f_texto: "Registering cosmetics in the most demanding markets in the world takes time, testing and investment. <b>Soul Professional</b> did it to carry the formaldehyde-free seal in its formula, a rare advantage in hair straightening.",
+    f_rotulo: "Anvisa registration", f_medalha: '<img src="arquivos/selo-grau2-en.webp" alt="Anvisa Grade 2 seal" width="420" height="418">', f_proc: "Registered straightener · Process no. 25351.442291/2021-93",
+    f_titulo: "One of the few formaldehyde-free straightening brands with <em>Grade 2 registration</em> from Anvisa",
+    f_texto: "<b>Amazon Liss Organic</b>, the <b>Soul Professional</b> straightener, is registered with Anvisa, Brazil's health regulatory agency, as a Grade 2 product. In this category, sales are only allowed after the agency reviews safety, efficacy and quality studies.",
+    f_g1: "Formaldehyde-free", f_g2: "Safety and efficacy reviewed by Anvisa",
+    m2_rotulo: "International registrations", m2_titulo: "Health registration in the <em>world's most demanding markets</em>",
+    m2_texto: "Registering cosmetics in these markets takes time, testing and investment. <b>Soul Professional</b> has done it.",
+    m_reg: "Health registration", m_br: "Anvisa · Grade&nbsp;2",
     s1: "European Union", s2: "United States", s3: "Brazil", s4: "Latin America", s5: "Japan", s6: "Approved for sale on Amazon",
     l_rotulo: "Our lines", l_titulo: "Care for <em>every strand</em>", l_texto: "Each line is born from a need of the hair. Hover or tap to discover it and shop directly at the official store.",
     ver: 'See in store <span class="seta" aria-hidden="true">→</span>',
@@ -609,9 +727,12 @@ var TEXTOS = {
     t_p3: "Get your routine", t_p3s: "The recommended products appear with photo, price and a link to buy.",
     t_s1: "Free", t_s2: "No sign-up", t_s3: "In a few minutes", t_botao: 'Take the hair quiz <span class="seta" aria-hidden="true">→</span>',
     t_dq: "Question", t_dr: "Recommended for you",
-    o_rotulo: "From origin to formula", o_titulo: "From Singapore <em>to the Amazon</em>",
-    o_p1: "On her travels, founder <b>Ana Celia Mauro</b> discovered some of the best hair spas in the world in Singapore and fell in love with camellia oil, a legendary ingredient used by geishas.",
-    o_p2: "After extensive research, she found in the Amazon the ideal ingredients to nourish and preserve the health of hair and scalp, with little chemistry: <b>Amazonian butters, proteins and amino acids</b>.",
+    o_rotulo: "From origin to formula", o_titulo: "The story of <em>Soul Professional</em>",
+    o_p1: "Before founding <b>Soul Professional</b> in 2016, our founder, <b>Ana Celia Mauro</b>, went to Singapore to study at the world's best hair spas. She wanted a deeper understanding of the planet's most valuable ingredients for hair care.",
+    o_p2: "It was there that she fell in love with Japan's legendary camellia oil, an ingredient that geishas have used for many years to care for their hair.",
+    o_p3: "Back in Brazil, Ana combined the richness of Amazonian ingredients with the technology she had discovered in Asia. That is how <b>Soul Professional</b> was born: a company devoted to caring for the beauty and the soul of its clients.",
+    o_p4: "Ana also takes great care of her own spirituality. She is a Reiki practitioner and works with crystals. That is why our formulas include essential oils, which help promote well-being and balance for the soul, while nourishing and preserving the health of hair and scalp.",
+    o_assin: "<b>Soul Professional</b>: from the Amazon to Asia, caring for your hair and your soul.",
     o_c1: "Cruelty-free", o_c2: "Tree planting with S.O.S Amazônia", o_f1: "Camellia, the flower behind the brand", o_f2: "Amazonian actives",
     h_rotulo: "Our story", h_frase: "For care is born from the soul. <em>From care, beauty is born.</em>",
     a_cargo: "Founder and CEO",
@@ -621,8 +742,8 @@ var TEXTOS = {
     g_texto: "A Fashion and Photography graduate from IED Milan, he has a 25-year career in Brazil and abroad, including Mod's Hair in Paris and Toni&nbsp;&amp;&nbsp;Guy in Milan. He created the Balayage Surf technique and leads the brand's technical and artistic team.",
     g_d1: "Featured by Forbes", g_d2: "Dolce &amp; Gabbana fashion week", g_d3: "Balayage Surf",
     insta_ana: 'Ana on Instagram <span class="seta" aria-hidden="true">→</span>', insta_glauber: 'Glauber on Instagram <span class="seta" aria-hidden="true">→</span>',
-    m_rotulo: "Worldwide", m_titulo: "A Brazilian brand present in <em>34 countries</em>",
-    m_texto: "<b>Soul Professional</b> takes Brazilian hair care to the industry's biggest trade shows, with the support of ABIHPEC and ApexBrasil.",
+    m_rotulo: "Worldwide", m_titulo: "A Brazilian brand in <em>more than 30 countries</em>",
+    m_texto: "Present in the best beauty salons in the world, <b>Soul Professional</b> takes Brazilian hair care to the industry's biggest trade shows, with the support of ABIHPEC and ApexBrasil.",
     m_dica: "Tap or hover over a point to see the country.", m_feiras: "International trade shows",
     p_rotulo: "Salons and hairdressers", p_titulo: "A professional line for everyday salon work",
     p1: "Sizes from 500 g to 1 liter", p2: "A complete 3-step hair schedule", p3: "Professional registration, approved instantly for active companies",
@@ -643,11 +764,17 @@ var TEXTOS = {
     ab_titulo: '<span class="p">Cuidando</span> <span class="p" style="animation-delay:.08s">tu</span> <span class="p" style="animation-delay:.16s"><em>belleza</em></span> <span class="p" style="animation-delay:.24s">y</span> <span class="p" style="animation-delay:.32s">tu</span> <span class="p" style="animation-delay:.40s"><em>alma.</em></span>',
     ab_lead: "Fórmulas de <b>Soul Professional</b> con activos de la Amazonía, para el salón y para la rutina en casa: brillo, tacto, suavidad y movimiento en el cabello.",
     ab_b1: 'Comprar en la tienda oficial <span class="seta" aria-hidden="true">→</span>', ab_b2: "Soy profesional", ab_b3: "Quiero ser distribuidor",
-    rolar: "Desliza",
-    n1: "en el mercado de la cosmética capilar profesional", n1u: "años", n2: "con presencia de Soul Professional", n2u: "países",
+    rolar: "Desliza", idioma_rotulo: "Idioma", r_cidade: "São Paulo, Brasil",
+    cr1: "Sin formol", cr2: "Activos de la Amazonía", cr3: "En más de 30 países", cr4: "Calidad de salón", cr5: "Hecho en Brasil",
+    n1: "en el mercado de la cosmética capilar profesional", n1u: "años", n2: "en los mejores salones de belleza del mundo", n2u: "países", n2v: "+30",
     n3: "internacionales desde 2024, con ABIHPEC y ApexBrasil", n3u: "ferias", n4: "con registro sanitario, de la Unión Europea a Japón", n4u: "mercados",
-    f_rotulo: "Registros internacionales", f_titulo: "SIN<br>FORMOL",
-    f_texto: "Registrar cosméticos en los mercados más exigentes del mundo exige tiempo, pruebas e inversión. <b>Soul Professional</b> recorrió ese camino para llevar el sello sin formol en su fórmula, una ventaja poco común en el alisado capilar.",
+    f_rotulo: "Registro Anvisa", f_medalha: '<img src="arquivos/selo-grau2-es.webp" alt="Sello Grado 2 Anvisa" width="420" height="418">', f_proc: "Alisador registrado · Proceso n.º 25351.442291/2021-93",
+    f_titulo: "Una de las pocas marcas de alisado sin formol con <em>registro Grado 2</em> en Anvisa",
+    f_texto: "<b>Amazon Liss Organic</b>, el alisador de <b>Soul Professional</b>, está registrado en Anvisa, la agencia sanitaria de Brasil, como producto Grado 2. En esta categoría, la venta solo se autoriza después de que la agencia evalúa estudios de seguridad, eficacia y calidad.",
+    f_g1: "Sin formol", f_g2: "Seguridad y eficacia evaluadas por Anvisa",
+    m2_rotulo: "Registros internacionales", m2_titulo: "Registro sanitario en los mercados <em>más exigentes del mundo</em>",
+    m2_texto: "Registrar cosméticos en estos mercados exige tiempo, pruebas e inversión. <b>Soul Professional</b> recorrió ese camino.",
+    m_reg: "Registro sanitario", m_br: "Anvisa · Grado&nbsp;2",
     s1: "Unión Europea", s2: "Estados Unidos", s3: "Brasil", s4: "América Latina", s5: "Japón", s6: "Venta autorizada en Amazon",
     l_rotulo: "Nuestras líneas", l_titulo: "Un cuidado para <em>cada cabello</em>", l_texto: "Cada línea nace de una necesidad del cabello. Pasa el dedo o el mouse para conocerla y compra directamente en la tienda oficial.",
     ver: 'Ver en la tienda <span class="seta" aria-hidden="true">→</span>',
@@ -666,9 +793,12 @@ var TEXTOS = {
     t_p3: "Recibe tu rutina", t_p3s: "Los productos indicados aparecen con foto, precio y enlace para comprar.",
     t_s1: "Gratis", t_s2: "Sin registro", t_s3: "En pocos minutos", t_botao: 'Hacer el test del cabello <span class="seta" aria-hidden="true">→</span>',
     t_dq: "Pregunta", t_dr: "Indicado para ti",
-    o_rotulo: "Del origen a las fórmulas", o_titulo: "De Singapur <em>a la Amazonía</em>",
-    o_p1: "En sus viajes, la fundadora <b>Ana Celia Mauro</b> conoció en Singapur algunos de los mejores spas capilares del mundo y se enamoró del aceite de camelia, ingrediente legendario usado por las geishas.",
-    o_p2: "Tras una larga investigación, encontró en la Amazonía los insumos ideales para nutrir y preservar la salud del cabello y del cuero cabelludo, con poca química: <b>mantecas amazónicas, proteínas y aminoácidos</b>.",
+    o_rotulo: "Del origen a las fórmulas", o_titulo: "La historia de <em>Soul Professional</em>",
+    o_p1: "Antes de fundar <b>Soul Professional</b>, en 2016, nuestra fundadora, <b>Ana Celia Mauro</b>, viajó a Singapur para estudiar en los mejores spas capilares del mundo. Quería conocer mejor los insumos más valiosos del planeta para la cosmética capilar.",
+    o_p2: "Allí se enamoró del legendario aceite de camelia de Japón, un ingrediente que las geishas usan desde hace muchos años para cuidar su cabello.",
+    o_p3: "Al regresar a Brasil, Ana unió la riqueza de los insumos de la Amazonía con la tecnología que conoció en Asia. Así nació <b>Soul Professional</b>, una empresa que se preocupa por cuidar la belleza y el alma de sus clientas.",
+    o_p4: "Ana también cuida mucho su propia espiritualidad. Es practicante de reiki y trabaja con cristales. Por eso, nuestras fórmulas llevan aceites esenciales, que ayudan a promover el bienestar y el equilibrio del alma, además de nutrir y preservar la salud del cabello y del cuero cabelludo.",
+    o_assin: "<b>Soul Professional</b>: de la Amazonía a Asia, cuidando tu cabello y tu alma.",
     o_c1: "Cruelty-free", o_c2: "Plantación de árboles con S.O.S Amazônia", o_f1: "La camelia, flor del origen de la marca", o_f2: "Activos de la Amazonía",
     h_rotulo: "Nuestra historia", h_frase: "Pues del alma nace el cuidado. <em>Del cuidado, nace la belleza.</em>",
     a_cargo: "Fundadora y CEO",
@@ -678,8 +808,8 @@ var TEXTOS = {
     g_texto: "Formado en Moda y Fotografía en el IED de Milán, tiene 25 años de carrera en Brasil y en el exterior, con paso por Mod's Hair en París y Toni&nbsp;&amp;&nbsp;Guy en Milán. Creó la técnica Balayage Surf y lidera el área técnica y artística de la marca.",
     g_d1: "Citado por Forbes", g_d2: "Semana de la moda Dolce &amp; Gabbana", g_d3: "Balayage Surf",
     insta_ana: 'Instagram de Ana <span class="seta" aria-hidden="true">→</span>', insta_glauber: 'Instagram de Glauber <span class="seta" aria-hidden="true">→</span>',
-    m_rotulo: "En el mundo", m_titulo: "Una marca brasileña presente en <em>34 países</em>",
-    m_texto: "<b>Soul Professional</b> lleva la cosmética capilar brasileña a las mayores ferias del sector, con el apoyo de ABIHPEC y ApexBrasil.",
+    m_rotulo: "En el mundo", m_titulo: "Una marca brasileña en <em>más de 30 países</em>",
+    m_texto: "Presente en los mejores salones de belleza del mundo, <b>Soul Professional</b> lleva la cosmética capilar brasileña a las mayores ferias del sector, con el apoyo de ABIHPEC y ApexBrasil.",
     m_dica: "Toca o pasa el mouse sobre un punto para ver el país.", m_feiras: "Ferias internacionales",
     p_rotulo: "Salones y peluqueros", p_titulo: "Línea profesional para el día a día del salón",
     p1: "Tamaños de 500 g a 1 litro", p2: "Cronograma capilar completo en 3 pasos", p3: "Registro profesional con aprobación inmediata para empresas activas",
@@ -788,7 +918,7 @@ var PAISES = [
     });
     quandoVisivel([mapa], function () { mapa.classList.add('aceso'); }, { threshold: 0.25 });
   } catch (erro) {
-    mapa.insertAdjacentHTML('beforeend', '<div class="sem-mapa">O mapa não carregou. A lista de países está logo abaixo.</div>');
+    mapa.insertAdjacentHTML('beforeend', '<div class="sem-mapa">' + (idioma === 'en' ? 'The map did not load. The list of countries is just below.' : idioma === 'es' ? 'El mapa no cargó. La lista de países está justo abajo.' : 'O mapa não carregou. A lista de países está logo abaixo.') + '</div>');
   }
 
   // demonstração do teste do cabelo: as perguntas passam sozinhas enquanto a seção está à vista
@@ -836,11 +966,34 @@ var PAISES = [
   var pedido = (location.search.match(/[?&]idioma=(pt|en|es)/) || [])[1];  // vem de en./es./pt.soulprofessional.com.br
   if (pedido) { if (pedido !== 'pt') trocar(pedido); else try { localStorage.setItem('soul-idioma', 'pt'); } catch (e) {} }
   else try { var salvo = localStorage.getItem('soul-idioma'); if (salvo && salvo !== 'pt' && TEXTOS[salvo]) trocar(salvo); } catch (e) {}
+  // aviso de idioma na primeira visita e botão fixo
+  var pop = document.getElementById('idioma-pop'), flutIdioma = document.getElementById('idioma-flutua'), atualEl = document.getElementById('idioma-atual');
+  function marcarAtual() { atualEl.textContent = idioma.toUpperCase(); }
+  function abrirPop() {
+    var nav = (navigator.language || 'pt').slice(0, 2).toLowerCase(); if (!TEXTOS[nav] && nav !== 'pt') nav = 'en';
+    pop.querySelectorAll('[data-idioma]').forEach(function (b) { b.classList.toggle('sugerido', b.getAttribute('data-idioma') === (idioma !== 'pt' ? idioma : nav)); });
+    pop.hidden = false; requestAnimationFrame(function () { pop.classList.add('aberto'); });
+    var foco = pop.querySelector('.sugerido') || pop.querySelector('[data-idioma]'); if (foco) foco.focus();
+  }
+  function fecharPop() {
+    pop.classList.remove('aberto'); setTimeout(function () { pop.hidden = true; }, 450);
+    try { localStorage.setItem('soul-idioma', idioma); } catch (e) {}
+    flutIdioma.focus();
+  }
+  pop.querySelectorAll('[data-idioma]').forEach(function (b) { b.addEventListener('click', function () { marcarAtual(); fecharPop(); }); });
+  pop.querySelector('.fechar-pop').addEventListener('click', fecharPop);
+  pop.addEventListener('click', function (e) { if (e.target === pop) fecharPop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) fecharPop(); });
+  flutIdioma.addEventListener('click', abrirPop);
+  document.querySelectorAll('.idiomas [data-idioma]').forEach(function (b) { b.addEventListener('click', marcarAtual); });
+  marcarAtual();
+  var jaEscolheu = !!pedido; try { jaEscolheu = jaEscolheu || !!localStorage.getItem('soul-idioma'); } catch (e) { jaEscolheu = true; }
+  if (!jaEscolheu) setTimeout(abrirPop, 900);
 
   // cabeçalho, barra de leitura, paralaxe, botão flutuante e menu ativo
   var topo = document.getElementById('topo'), barra = document.querySelector('.progresso'), flut = document.querySelector('.flutuante');
   var paralaxe = document.querySelectorAll('[data-paralaxe]'), abertura = document.querySelector('.abertura .fundo');
-  var links = document.querySelectorAll('.topo nav a'), secoes = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+  var links = document.querySelectorAll('.topo nav a[href^="#"]'), secoes = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
   var pendente = false;
   function quadro() {
     pendente = false;
@@ -871,6 +1024,14 @@ var PAISES = [
       else b.textContent = texto;
     });
   });
+})();
+(function () {
+  var topo = document.getElementById('topo'), b = topo && topo.querySelector('.menu-botao');
+  if (!b) return;
+  function fechar() { topo.classList.remove('aberto'); b.setAttribute('aria-expanded', 'false'); }
+  b.addEventListener('click', function () { var abre = !topo.classList.contains('aberto'); topo.classList.toggle('aberto', abre); b.setAttribute('aria-expanded', abre ? 'true' : 'false'); });
+  topo.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', fechar); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
 })();
 </script>
 
