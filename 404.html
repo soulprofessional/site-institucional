@@ -179,7 +179,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lista-mercados li:hover .n { color: var(--verde); }
 .lista-mercados b { font-size: clamp(22px, 2vw, 28px); font-weight: 500; line-height: 1.1; margin-top: auto; }
 .lista-mercados small { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
-.lista-mercados li.amazon { background: var(--preto); border-color: var(--preto); color: var(--areia); }
+.lista-mercados li.amazon { background: var(--preto); border-color: var(--preto); color: var(--areia); overflow: visible; }
+.lista-mercados li.amazon b { font-size: 18px; line-height: 1.2; }
+.lista-mercados .frasco-al { height: 140px; width: auto; margin-top: -42px; align-self: flex-start; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); transition: transform .5s var(--suave); }
+.lista-mercados li.amazon:hover { background: var(--preto); color: var(--areia); }
+.lista-mercados li.amazon:hover .frasco-al { transform: translateY(-6px) rotate(-3deg); }
+@media (max-width: 1100px) { .lista-mercados .frasco-al { height: 116px; margin-top: -6px; } }
 
 /* linhas: tipografia grande, miniatura pequena embaixo */
 .linhas { padding-block: clamp(72px, 10vw, 128px); }
@@ -291,8 +296,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .eua-dados .valor small { font-size: .36em; font-weight: 500; letter-spacing: 0; color: var(--areia); margin-left: 6px; }
 .eua-dados .valor .palavra { font-size: .62em; }
 .eua-dados p { color: #cfc6c0; font-size: 15px; max-width: 26ch; }
+.eua-amz { margin-top: clamp(40px, 5vw, 64px); border: 1px solid var(--areia); padding: clamp(22px, 3vw, 32px) clamp(22px, 3.4vw, 40px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px; }
+.eua-amz p { margin: 0; font-size: clamp(16px, 1.4vw, 19px); color: #e9e0da; }
+.eua-amz p b { display: block; font-size: clamp(24px, 2.6vw, 34px); font-weight: 300; color: var(--branco); margin-bottom: 6px; }
 .eua-trilha-t { display: block; margin-top: clamp(56px, 7vw, 96px); }
-.eua-trilha { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; counter-reset: passo; }
+.eua-trilha { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; counter-reset: passo; }
 .eua-trilha li { position: relative; padding: 28px 20px 0 0; border-top: 1px solid #3a3a37; display: flex; flex-direction: column; gap: 8px; }
 .eua-trilha li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--areia); }
 .eua-trilha .quando { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--verde); filter: brightness(1.5); }
@@ -615,7 +623,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
           <li class="surge d2"><img class="bandeira" src="arquivos/bandeiras/jp.svg" alt="" width="48" height="36"><b data-t="s5">Japão</b><small data-t="m_reg">Registro sanitário</small></li>
           <li class="surge d3"><svg class="bandeira globo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="4.6" ry="10.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 12h21M3.4 6.5h17.2M3.4 17.5h17.2" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><b data-t="s4">América Latina</b><small data-t="m_reg">Registro sanitário</small></li>
           <li class="surge"><img class="bandeira" src="arquivos/bandeiras/br.svg" alt="" width="48" height="36"><b data-t="s3">Brasil</b><small data-t="m_br">Anvisa · Grau&nbsp;2</small></li>
-          <li class="amazon surge d1"><b data-t="m_amz">Amazon</b><small data-t="s6">Venda liberada na Amazon</small></li>
+          <li class="amazon surge d1"><img class="frasco-al" src="arquivos/amazon-liss-organic.webp" alt="Frasco de Amazon Liss Organic 1 litro" width="160" height="560" loading="lazy"><b>Amazon Liss Organic</b><small data-t="s6">Em todos estes mercados</small></li>
         </ol>
       </div>
     </div>
@@ -713,12 +721,17 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
         <div class="item surge d2"><span class="valor"><span data-conta="2">2</span><small data-t="u3u">salões</small></span><p data-t="u3">de beleza de Glauber Serafim em Miami</p></div>
         <div class="item surge d3"><span class="valor"><span class="palavra" data-t="u4v">Cursos</span><small data-t="u4u">o ano todo</small></span><p data-t="u4">com Glauber Serafim em Miami e Orlando, várias vezes por ano</p></div>
       </div>
+      <div class="eua-amz surge">
+        <span class="rotulo" data-t="u_amz_rotulo">Amazon · Estados Unidos</span>
+        <p><b data-t="u_amz_titulo">Loja oficial na Amazon</b> <span data-t="u_amz_texto">A Soul Professional já tem loja oficial na Amazon dos EUA, com os produtos da marca à venda para todo o país.</span></p>
+      </div>
       <span class="rotulo eua-trilha-t" data-t="u_trilha">Nossa trajetória nos EUA</span>
       <ol class="eua-trilha">
         <li class="surge"><span class="quando" data-t="u_t1a">Miami</span><b data-t="u_t1b">Empresa própria nos EUA</b><span data-t="u_t1c">A Brazilian Soul Hair Cosmetics LLC dá à marca base própria na Flórida.</span></li>
         <li class="surge d1"><span class="quando" data-t="u_t2a">Salões de Miami</span><b data-t="u_t2b">Mais de 20 salões parceiros</b><span data-t="u_t2c">Os produtos e as técnicas da marca já fazem parte do dia a dia de salões de Miami.</span></li>
         <li class="surge d2"><span class="quando">2023 · Forbes</span><b data-t="u_t3b">Na Forbes, a partir de Miami</b><span data-t="u_t3c">A Forbes apresenta Ana Mauro e Glauber Serafim e a marca com base em Miami.</span></li>
         <li class="surge d3"><span class="quando" data-t="u_t4a">Nova York</span><b data-t="u_t4b">Nos telões da Times Square</b><span data-t="u_t4c">A Soul Professional ganha as telas de um dos lugares mais vistos do mundo.</span></li>
+        <li class="surge d1"><span class="quando">Amazon</span><b data-t="u_t6b">Loja oficial na Amazon</b><span data-t="u_t6c">Os produtos da marca à venda na Amazon dos EUA.</span></li>
         <li class="surge"><span class="quando" data-t="u_t5a">Jan 2027 · Miami</span><b>Cosmoprof North America</b><span data-t="u_t5c">De volta à principal feira de beleza das Américas, de 26 a 28 de janeiro.</span></li>
       </ol>
       <div class="eua-convite surge">
@@ -810,6 +823,11 @@ var TEXTOS = {
   en: {
     previa: "New institutional website preview, version 4. Nothing has been published on soulprofessional.com.br. Atmosphere images created with AI, to be replaced by real photos.",
     nav_linhas: "Lines", nav_teste: "Hair quiz", nav_formol: "Formaldehyde-free", nav_historia: "Our story", nav_mundo: "Worldwide", nav_prof: "Professionals", nav_contato: "Contact",
+    u_amz_rotulo: "Amazon · United States",
+    u_amz_titulo: "Official store on Amazon",
+    u_amz_texto: "Soul Professional already has an official store on Amazon in the U.S., with the brand’s products for sale nationwide.",
+    u_t6b: "Official Amazon store",
+    u_t6c: "The brand’s products for sale on Amazon in the U.S.",
     nav_eua: "USA",
     u_rotulo: "In the United States",
     u_titulo: "A success that is <em>already real in the U.S.</em>",
@@ -859,7 +877,7 @@ var TEXTOS = {
     m2_rotulo: "International registrations", m2_titulo: "Health registration in the <em>world's most demanding markets</em>",
     m2_texto: "Registering cosmetics in these markets takes time, testing and investment. <b>Soul Professional</b> has done it.",
     m_reg: "Health registration", m_br: "Anvisa · Grade&nbsp;2",
-    s1: "European Union", s2: "United States", s3: "Brazil", s4: "Latin America", s5: "Japan", s6: "Approved for sale on Amazon",
+    s1: "European Union", s2: "United States", s3: "Brazil", s4: "Latin America", s5: "Japan", s6: "In all these markets",
     l_rotulo: "Our lines", l_titulo: "Care for <em>every strand</em>", l_texto: "Each line is born from a need of the hair. Hover or tap to discover it and shop directly at the official store.",
     ver: 'See in store <span class="seta" aria-hidden="true">→</span>',
     l1t: "Deep hydration", l1p: "Shampoo and mask for soft, light hair with intense shine.",
@@ -910,6 +928,11 @@ var TEXTOS = {
   es: {
     previa: "Vista previa del nuevo sitio institucional, versión 4. Nada se ha publicado en soulprofessional.com.br. Imágenes de ambiente creadas con IA, a reemplazar por fotos reales.",
     nav_linhas: "Líneas", nav_teste: "Test del cabello", nav_formol: "Sin formol", nav_historia: "Nuestra historia", nav_mundo: "En el mundo", nav_prof: "Profesionales", nav_contato: "Contacto",
+    u_amz_rotulo: "Amazon · Estados Unidos",
+    u_amz_titulo: "Tienda oficial en Amazon",
+    u_amz_texto: "Soul Professional ya tiene tienda oficial en Amazon de EE. UU., con los productos de la marca a la venta en todo el país.",
+    u_t6b: "Tienda oficial en Amazon",
+    u_t6c: "Los productos de la marca a la venta en Amazon de EE. UU.",
     nav_eua: "EE. UU.",
     u_rotulo: "En Estados Unidos",
     u_titulo: "Un éxito que <em>ya es realidad en EE. UU.</em>",
@@ -959,7 +982,7 @@ var TEXTOS = {
     m2_rotulo: "Registros internacionales", m2_titulo: "Registro sanitario en los mercados <em>más exigentes del mundo</em>",
     m2_texto: "Registrar cosméticos en estos mercados exige tiempo, pruebas e inversión. <b>Soul Professional</b> recorrió ese camino.",
     m_reg: "Registro sanitario", m_br: "Anvisa · Grado&nbsp;2",
-    s1: "Unión Europea", s2: "Estados Unidos", s3: "Brasil", s4: "América Latina", s5: "Japón", s6: "Venta autorizada en Amazon",
+    s1: "Unión Europea", s2: "Estados Unidos", s3: "Brasil", s4: "América Latina", s5: "Japón", s6: "En todos estos mercados",
     l_rotulo: "Nuestras líneas", l_titulo: "Un cuidado para <em>cada cabello</em>", l_texto: "Cada línea nace de una necesidad del cabello. Pasa el dedo o el mouse para conocerla y compra directamente en la tienda oficial.",
     ver: 'Ver en la tienda <span class="seta" aria-hidden="true">→</span>',
     l1t: "Hidratación profunda", l1p: "Champú y mascarilla para un cabello suave, ligero y con brillo intenso.",
