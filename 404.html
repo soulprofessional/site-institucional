@@ -281,6 +281,32 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .selos-emb li:hover img { transform: translateY(-4px); }
 .selos-emb span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grafite); line-height: 1.4; }
 .pessoa .destaques li { white-space: nowrap; }
+.fabrica { background: var(--branco); padding-block: clamp(72px, 10vw, 128px); }
+.fab-topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.fabrica h2 { font-size: clamp(34px, 4.4vw, 56px); font-weight: 300; line-height: 1.08; margin-top: 16px; }
+.fabrica h2 em { font-style: italic; color: var(--verde); }
+.fabrica .rotulo { color: var(--verde); }
+.fabrica .apoio { font-size: clamp(16px, 1.4vw, 18px); color: var(--grafite); }
+.fab-fotos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 5vw, 64px); }
+.fab-fotos figure { margin: 0; position: relative; overflow: hidden; background: var(--creme); }
+.fab-fotos .f-a, .fab-fotos .f-b { grid-column: span 3; aspect-ratio: 16 / 10; }
+.fab-fotos .f-c { grid-column: span 2; aspect-ratio: 16 / 10; }
+.fab-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--suave); }
+.fab-fotos figure:hover img { transform: scale(1.04); }
+.fab-fotos figcaption { position: absolute; left: 0; bottom: 0; padding: 8px 14px; background: rgba(29,29,27,.78); color: var(--areia); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.fab-lista { list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
+.fab-lista li { border-top: 1px solid var(--linha); padding: 22px 0 26px; display: flex; flex-direction: column; gap: 8px; }
+.fab-lista .n { font-size: 12px; font-weight: 600; letter-spacing: .16em; color: var(--verde); }
+.fab-lista b { font-size: 19px; font-weight: 500; }
+.fab-lista p { color: var(--grafite); font-size: 15px; margin: 0; }
+@media (max-width: 900px) {
+  .fab-topo { grid-template-columns: 1fr; }
+  .fab-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fab-fotos .f-a, .fab-fotos .f-b { grid-column: span 2; }
+  .fab-fotos .f-c { grid-column: span 1; }
+  .fab-fotos .f-c:last-child { grid-column: span 2; }
+  .fab-lista { grid-template-columns: 1fr; }
+}
 .eua { background: var(--preto); color: var(--branco); padding-block: clamp(72px, 10vw, 140px); }
 .eua .rotulo { color: var(--areia); }
 .eua-topo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -629,6 +655,31 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
     </div>
   </section>
 
+  <section class="fabrica faixa" id="fabrica" aria-labelledby="titulo-fabrica">
+    <div class="miolo">
+      <div class="fab-topo">
+        <div><span class="rotulo surge" data-t="fb2_rotulo">Fábrica própria</span>
+        <h2 id="titulo-fabrica" class="surge d1" data-t="fb2_titulo">Da nossa fábrica <em>para os melhores salões do mundo</em></h2></div>
+        <p class="apoio surge d2" data-t="fb2_texto">A fábrica da <b>Soul Professional</b>, em Atibaia (SP), é o coração da marca. Ali a tecnologia e o respeito à natureza se juntam para criar cada fórmula, e galpões em pontos estratégicos de São Paulo levam os produtos a salões do Brasil e de mais de 30 países.</p>
+      </div>
+      <div class="fab-fotos">
+        <figure class="f-a surge"><img src="arquivos/fabrica-predio.webp" alt="Prédio da fábrica da Soul Professional" width="552" height="363" loading="lazy"><figcaption data-t="fb2_f1">Fábrica em Atibaia, SP</figcaption></figure>
+        <figure class="f-b surge d1"><img src="arquivos/fabrica-armazem.webp" alt="Armazém com prateleiras de produtos e matérias-primas" width="573" height="347" loading="lazy"><figcaption data-t="fb2_f2">Armazém climatizado</figcaption></figure>
+        <figure class="f-c surge"><img src="arquivos/fabrica-reatores.webp" alt="Área de produção com reatores e sistema de água" width="554" height="294" loading="lazy"><figcaption data-t="fb2_f3">Produção</figcaption></figure>
+        <figure class="f-c surge d1"><img src="arquivos/fabrica-laboratorio.webp" alt="Laboratório de controle de qualidade" width="485" height="273" loading="lazy"><figcaption data-t="fb2_f4">Laboratório de microbiologia</figcaption></figure>
+        <figure class="f-c surge d2"><img src="arquivos/fabrica-envase.webp" alt="Frascos de Soul Professional na linha de envase" width="420" height="210" loading="lazy"><figcaption data-t="fb2_f5">Envase</figcaption></figure>
+      </div>
+      <ol class="fab-lista">
+        <li class="surge"><span class="n">01</span><b data-t="fb2_1t">Energia solar e água reaproveitada</b><p data-t="fb2_1">A fábrica é movida a energia solar, e toda a água usada na produção é tratada e reaproveitada.</p></li>
+        <li class="surge d1"><span class="n">02</span><b data-t="fb2_2t">Três reatores modernos</b><p data-t="fb2_2">Equipamentos de ponta unem tecnologia e ingredientes naturais em fórmulas de alta performance.</p></li>
+        <li class="surge d2"><span class="n">03</span><b data-t="fb2_3t">Cada lote testado</b><p data-t="fb2_3">O laboratório de microbiologia testa cada lote antes do envase, seguindo as diretrizes da Anvisa.</p></li>
+        <li class="surge"><span class="n">04</span><b data-t="fb2_4t">Matérias-primas da Amazônia</b><p data-t="fb2_4">Muitos ingredientes vêm de cooperativas da Amazônia e são guardados com temperatura e umidade controladas.</p></li>
+        <li class="surge d1"><span class="n">05</span><b data-t="fb2_5t">Galpões estratégicos em São Paulo</b><p data-t="fb2_5">Galpões distribuídos em pontos estratégicos de São Paulo mantêm o estoque pronto para envio imediato.</p></li>
+        <li class="surge d2"><span class="n">06</span><b data-t="fb2_6t">Música clássica no estoque</b><p data-t="fb2_6">No armazém climatizado, os produtos ficam guardados ao som de música clássica, num ambiente calmo e controlado até o envio.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="linhas faixa" id="linhas" aria-labelledby="titulo-linhas">
     <div class="miolo">
       <div class="cabeca">
@@ -808,7 +859,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
   <div class="miolo">
     <div class="grade">
       <div><img src="arquivos/logo-areia.png" alt="Soul Professional" width="168" height="43"><p class="assinatura" data-t="assinatura">Cuidando da sua beleza e alma.</p></div>
-      <div><h4 data-t="r_marca">A marca</h4><ul><li><a href="#linhas" data-t="nav_linhas">Linhas</a></li><li><a href="#sem-formol" data-t="nav_formol">Sem formol</a></li><li><a href="#historia" data-t="nav_historia">Nossa história</a></li><li><a href="#mundo" data-t="nav_mundo">No mundo</a></li><li><a href="#eua" data-t="nav_eua">EUA</a></li><li><a href="#profissionais" data-t="nav_prof">Profissionais</a></li><li><a href="#distribuidores" data-t="d_rotulo">Distribuidores</a></li></ul></div>
+      <div><h4 data-t="r_marca">A marca</h4><ul><li><a href="#linhas" data-t="nav_linhas">Linhas</a></li><li><a href="#sem-formol" data-t="nav_formol">Sem formol</a></li><li><a href="#historia" data-t="nav_historia">Nossa história</a></li><li><a href="#fabrica" data-t="nav_fabrica">Fábrica</a></li><li><a href="#mundo" data-t="nav_mundo">No mundo</a></li><li><a href="#eua" data-t="nav_eua">EUA</a></li><li><a href="#profissionais" data-t="nav_prof">Profissionais</a></li><li><a href="#distribuidores" data-t="d_rotulo">Distribuidores</a></li></ul></div>
       <div><h4 data-t="r_contato">Contato</h4><ul><li><a href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a></li><li><a href="https://wa.me/5511992226944" target="_blank" rel="noopener">WhatsApp (11) 99222-6944</a></li><li>contato@soulprofessional.com.br</li><li><a href="https://www.instagram.com/soulprofessionals/" target="_blank" rel="noopener">Instagram @soulprofessionals</a></li><li data-t="r_cidade">São Paulo, Brasil</li></ul></div>
     </div>
     <div class="fim"><span>Soul Professional</span><span>Português · English · Español</span></div>
@@ -823,6 +874,27 @@ var TEXTOS = {
   en: {
     previa: "New institutional website preview, version 4. Nothing has been published on soulprofessional.com.br. Atmosphere images created with AI, to be replaced by real photos.",
     nav_linhas: "Lines", nav_teste: "Hair quiz", nav_formol: "Formaldehyde-free", nav_historia: "Our story", nav_mundo: "Worldwide", nav_prof: "Professionals", nav_contato: "Contact",
+    fb2_rotulo: "Our own factory",
+    fb2_titulo: "From our factory <em>to the best salons in the world</em>",
+    fb2_texto: "The <b>Soul Professional</b> factory in Atibaia (São Paulo State) is the heart of the brand. There, technology and respect for nature come together to create every formula, and warehouses at strategic points in São Paulo take the products to salons in Brazil and in more than 30 countries.",
+    fb2_f1: "Factory in Atibaia, SP",
+    fb2_f2: "Climate-controlled warehouse",
+    fb2_f3: "Production",
+    fb2_f4: "Microbiology lab",
+    fb2_f5: "Filling",
+    fb2_1t: "Solar power and reused water",
+    fb2_1: "The factory runs on solar energy, and all the water used in production is treated and reused.",
+    fb2_2t: "Three modern reactors",
+    fb2_2: "State-of-the-art equipment combines technology and natural ingredients in high-performance formulas.",
+    fb2_3t: "Every batch tested",
+    fb2_3: "The microbiology lab tests every batch before filling, following Anvisa guidelines.",
+    fb2_4t: "Raw materials from the Amazon",
+    fb2_4: "Many ingredients come from Amazon cooperatives and are stored under controlled temperature and humidity.",
+    fb2_5t: "Strategic warehouses in São Paulo",
+    fb2_5: "Warehouses at strategic points in São Paulo keep stock ready for immediate shipping.",
+    fb2_6t: "Classical music in the warehouse",
+    fb2_6: "In the climate-controlled warehouse, products are stored to the sound of classical music, in a calm, controlled setting until they ship.",
+    nav_fabrica: "Our factory",
     u_amz_rotulo: "Amazon · United States",
     u_amz_titulo: "Official store on Amazon",
     u_amz_texto: "Soul Professional already has an official store on Amazon in the U.S., with the brand’s products for sale nationwide.",
@@ -928,6 +1000,27 @@ var TEXTOS = {
   es: {
     previa: "Vista previa del nuevo sitio institucional, versión 4. Nada se ha publicado en soulprofessional.com.br. Imágenes de ambiente creadas con IA, a reemplazar por fotos reales.",
     nav_linhas: "Líneas", nav_teste: "Test del cabello", nav_formol: "Sin formol", nav_historia: "Nuestra historia", nav_mundo: "En el mundo", nav_prof: "Profesionales", nav_contato: "Contacto",
+    fb2_rotulo: "Fábrica propia",
+    fb2_titulo: "De nuestra fábrica <em>a los mejores salones del mundo</em>",
+    fb2_texto: "La fábrica de <b>Soul Professional</b>, en Atibaia (São Paulo), es el corazón de la marca. Allí la tecnología y el respeto por la naturaleza se unen para crear cada fórmula, y depósitos en puntos estratégicos de São Paulo llevan los productos a salones de Brasil y de más de 30 países.",
+    fb2_f1: "Fábrica en Atibaia, SP",
+    fb2_f2: "Depósito climatizado",
+    fb2_f3: "Producción",
+    fb2_f4: "Laboratorio de microbiología",
+    fb2_f5: "Envasado",
+    fb2_1t: "Energía solar y agua reutilizada",
+    fb2_1: "La fábrica funciona con energía solar, y toda el agua usada en la producción se trata y se reutiliza.",
+    fb2_2t: "Tres reactores modernos",
+    fb2_2: "Equipos de última generación unen tecnología e ingredientes naturales en fórmulas de alto rendimiento.",
+    fb2_3t: "Cada lote analizado",
+    fb2_3: "El laboratorio de microbiología analiza cada lote antes del envasado, siguiendo las directrices de Anvisa.",
+    fb2_4t: "Materias primas de la Amazonía",
+    fb2_4: "Muchos ingredientes vienen de cooperativas de la Amazonía y se guardan con temperatura y humedad controladas.",
+    fb2_5t: "Depósitos estratégicos en São Paulo",
+    fb2_5: "Depósitos en puntos estratégicos de São Paulo mantienen el stock listo para envío inmediato.",
+    fb2_6t: "Música clásica en el depósito",
+    fb2_6: "En el depósito climatizado, los productos se guardan al son de música clásica, en un ambiente tranquilo y controlado hasta el envío.",
+    nav_fabrica: "Fábrica",
     u_amz_rotulo: "Amazon · Estados Unidos",
     u_amz_titulo: "Tienda oficial en Amazon",
     u_amz_texto: "Soul Professional ya tiene tienda oficial en Amazon de EE. UU., con los productos de la marca a la venta en todo el país.",
