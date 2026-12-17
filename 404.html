@@ -276,6 +276,41 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .selos-emb li:hover img { transform: translateY(-4px); }
 .selos-emb span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grafite); line-height: 1.4; }
 .pessoa .destaques li { white-space: nowrap; }
+.eua { background: var(--preto); color: var(--branco); padding-block: clamp(72px, 10vw, 140px); }
+.eua .rotulo { color: var(--areia); }
+.eua-topo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.eua h2 { font-size: clamp(34px, 4.6vw, 60px); font-weight: 300; line-height: 1.08; margin: 18px 0 24px; }
+.eua h2 em, .eua h3 em { font-style: italic; color: var(--areia); }
+.eua-texto p { font-size: clamp(16px, 1.4vw, 19px); color: #e9e0da; max-width: 56ch; }
+.eua-foto { margin: 0; }
+.eua-foto img { width: 100%; height: auto; display: block; border: 1px solid #3a3a37; }
+.eua-foto figcaption { font-size: 13px; color: #b9b1ab; margin-top: 10px; }
+.eua-dados { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #3a3a37; margin-top: clamp(48px, 6vw, 80px); }
+.eua-dados .item { padding: 28px 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.eua-dados .valor { font-size: clamp(40px, 5vw, 64px); font-weight: 300; line-height: 1; letter-spacing: -.02em; }
+.eua-dados .valor small { font-size: .36em; font-weight: 500; letter-spacing: 0; color: var(--areia); margin-left: 6px; }
+.eua-dados .valor .palavra { font-size: .62em; }
+.eua-dados p { color: #cfc6c0; font-size: 15px; max-width: 26ch; }
+.eua-trilha-t { display: block; margin-top: clamp(56px, 7vw, 96px); }
+.eua-trilha { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; counter-reset: passo; }
+.eua-trilha li { position: relative; padding: 28px 20px 0 0; border-top: 1px solid #3a3a37; display: flex; flex-direction: column; gap: 8px; }
+.eua-trilha li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--areia); }
+.eua-trilha .quando { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--verde); filter: brightness(1.5); }
+.eua-trilha b { font-size: 18px; font-weight: 500; }
+.eua-trilha li > span:last-child { color: #cfc6c0; font-size: 15px; }
+.eua-convite { margin-top: clamp(56px, 7vw, 96px); background: var(--verde); padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 3fr) auto; gap: 32px; align-items: end; }
+.eua-convite h3 { font-size: clamp(26px, 3vw, 40px); font-weight: 300; line-height: 1.12; margin: 14px 0 16px; }
+.eua-convite p { color: #f3ece7; max-width: 60ch; }
+.eua-convite .acoes { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.eua-link { color: var(--areia); font-size: 14px; }
+@media (max-width: 900px) {
+  .eua-topo, .eua-convite { grid-template-columns: 1fr; }
+  .eua-dados { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .eua-trilha { grid-template-columns: 1fr; }
+  .eua-trilha li { border-top: 0; border-left: 1px solid #3a3a37; padding: 0 0 26px 24px; }
+  .eua-trilha li::before { top: 4px; left: -5px; }
+  .eua-dados .valor small { display: block; margin: 8px 0 0; }
+}
 .forbes { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--preto); color: var(--branco); text-decoration: none; overflow: hidden; }
 @media (max-width: 760px) { .forbes { grid-template-columns: 1fr; } .forbes .capa-f img { max-width: 240px; } }
 .forbes .foto { overflow: hidden; }
@@ -444,6 +479,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
       <a href="#sem-formol" data-t="nav_formol">Sem formol</a>
       <a href="#historia" data-t="nav_historia">Nossa história</a>
       <a href="#mundo" data-t="nav_mundo">No mundo</a>
+      <a href="#eua" data-t="nav_eua">EUA</a>
       <a href="#profissionais" data-t="nav_prof">Profissionais</a>
       <a href="#contato" data-t="nav_contato">Contato</a>
       <a class="so-movel" href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a>
@@ -658,6 +694,47 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
     </div>
   </section>
 
+  <section class="eua faixa" id="eua" aria-labelledby="titulo-eua">
+    <div class="miolo">
+      <div class="eua-topo">
+        <div class="eua-texto">
+          <span class="rotulo surge" data-t="u_rotulo">Nos Estados Unidos</span>
+          <h2 id="titulo-eua" class="surge d1" data-t="u_titulo">Um sucesso que <em>já é realidade nos EUA</em></h2>
+          <p class="surge d2" data-t="u_texto">Além de estar em mais de 30 países, a <b>Soul Professional</b> já faz parte da rotina dos salões de Miami. Os produtos são registrados na FDA e estão prontos para venda, a marca tem empresa própria na Flórida e Glauber Serafim, citado pela Forbes entre os 23 cabeleireiros mais renomados do mundo, está sempre no país com seus cursos.</p>
+        </div>
+        <figure class="eua-foto surge d2">
+          <img src="arquivos/times-square.webp" alt="Telão da Times Square, em Nova York, com a marca Soul Professional" width="720" height="400" loading="lazy">
+          <figcaption data-t="u_foto">Soul Professional nos telões da Times Square, em Nova York.</figcaption>
+        </figure>
+      </div>
+      <div class="eua-dados">
+        <div class="item surge"><span class="valor"><span data-t="u1v">+20</span><small data-t="u1u">salões</small></span><p data-t="u1">de beleza em Miami trabalham com Soul Professional</p></div>
+        <div class="item surge d1"><span class="valor"><span>FDA</span></span><p data-t="u2">produtos registrados e prontos para venda nos EUA</p></div>
+        <div class="item surge d2"><span class="valor"><span data-conta="2">2</span><small data-t="u3u">salões</small></span><p data-t="u3">de beleza de Glauber Serafim em Miami</p></div>
+        <div class="item surge d3"><span class="valor"><span class="palavra" data-t="u4v">Cursos</span><small data-t="u4u">o ano todo</small></span><p data-t="u4">com Glauber Serafim em Miami e Orlando, várias vezes por ano</p></div>
+      </div>
+      <span class="rotulo eua-trilha-t" data-t="u_trilha">Nossa trajetória nos EUA</span>
+      <ol class="eua-trilha">
+        <li class="surge"><span class="quando" data-t="u_t1a">Miami</span><b data-t="u_t1b">Empresa própria nos EUA</b><span data-t="u_t1c">A Brazilian Soul Hair Cosmetics LLC dá à marca base própria na Flórida.</span></li>
+        <li class="surge d1"><span class="quando" data-t="u_t2a">Salões de Miami</span><b data-t="u_t2b">Mais de 20 salões parceiros</b><span data-t="u_t2c">Os produtos e as técnicas da marca já fazem parte do dia a dia de salões de Miami.</span></li>
+        <li class="surge d2"><span class="quando">2023 · Forbes</span><b data-t="u_t3b">Na Forbes, a partir de Miami</b><span data-t="u_t3c">A Forbes apresenta Ana Mauro e Glauber Serafim e a marca com base em Miami.</span></li>
+        <li class="surge d3"><span class="quando" data-t="u_t4a">Nova York</span><b data-t="u_t4b">Nos telões da Times Square</b><span data-t="u_t4c">A Soul Professional ganha as telas de um dos lugares mais vistos do mundo.</span></li>
+        <li class="surge"><span class="quando" data-t="u_t5a">Jan 2027 · Miami</span><b>Cosmoprof North America</b><span data-t="u_t5c">De volta à principal feira de beleza das Américas, de 26 a 28 de janeiro.</span></li>
+      </ol>
+      <div class="eua-convite surge">
+        <div>
+          <span class="rotulo" data-t="u_c_rotulo">Plano de expansão</span>
+          <h3 data-t="u_c_titulo">Queremos distribuidores para fazer parte <em>deste sucesso</em></h3>
+          <p data-t="u_c_texto">Agora, com o plano de expansão nos Estados Unidos, buscamos parceiros para levar a Soul Professional a novos estados e a mais salões. Venha crescer com uma marca que já dá certo no país.</p>
+        </div>
+        <div class="acoes">
+          <a class="botao b-branco" href="https://wa.me/5511992226944?text=Ol%C3%A1!%20Quero%20ser%20distribuidor%20da%20Soul%20Professional%20nos%20EUA." target="_blank" rel="noopener" data-t="u_c_botao">Quero ser distribuidor <span class="seta" aria-hidden="true">→</span></a>
+          <a class="eua-link" href="/distribuidores/" data-t="u_c_link">Ver o programa de distribuidores</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="publicos faixa" aria-label="Para profissionais e distribuidores">
     <div class="miolo grade">
       <div class="bloco foto surge" id="profissionais">
@@ -718,7 +795,7 @@ footer .fim { margin-top: 44px; padding-top: 20px; border-top: 1px solid #3a3a36
   <div class="miolo">
     <div class="grade">
       <div><img src="arquivos/logo-areia.png" alt="Soul Professional" width="168" height="43"><p class="assinatura" data-t="assinatura">Cuidando da sua beleza e alma.</p></div>
-      <div><h4 data-t="r_marca">A marca</h4><ul><li><a href="#linhas" data-t="nav_linhas">Linhas</a></li><li><a href="#sem-formol" data-t="nav_formol">Sem formol</a></li><li><a href="#historia" data-t="nav_historia">Nossa história</a></li><li><a href="#mundo" data-t="nav_mundo">No mundo</a></li><li><a href="#profissionais" data-t="nav_prof">Profissionais</a></li><li><a href="#distribuidores" data-t="d_rotulo">Distribuidores</a></li></ul></div>
+      <div><h4 data-t="r_marca">A marca</h4><ul><li><a href="#linhas" data-t="nav_linhas">Linhas</a></li><li><a href="#sem-formol" data-t="nav_formol">Sem formol</a></li><li><a href="#historia" data-t="nav_historia">Nossa história</a></li><li><a href="#mundo" data-t="nav_mundo">No mundo</a></li><li><a href="#eua" data-t="nav_eua">EUA</a></li><li><a href="#profissionais" data-t="nav_prof">Profissionais</a></li><li><a href="#distribuidores" data-t="d_rotulo">Distribuidores</a></li></ul></div>
       <div><h4 data-t="r_contato">Contato</h4><ul><li><a href="https://lojasoulprofessional.com.br/" target="_blank" rel="noopener" data-t="loja">Loja oficial</a></li><li><a href="https://wa.me/5511992226944" target="_blank" rel="noopener">WhatsApp (11) 99222-6944</a></li><li>contato@soulprofessional.com.br</li><li><a href="https://www.instagram.com/soulprofessionals/" target="_blank" rel="noopener">Instagram @soulprofessionals</a></li><li data-t="r_cidade">São Paulo, Brasil</li></ul></div>
     </div>
     <div class="fim"><span>Soul Professional</span><span>Português · English · Español</span></div>
@@ -733,6 +810,39 @@ var TEXTOS = {
   en: {
     previa: "New institutional website preview, version 4. Nothing has been published on soulprofessional.com.br. Atmosphere images created with AI, to be replaced by real photos.",
     nav_linhas: "Lines", nav_teste: "Hair quiz", nav_formol: "Formaldehyde-free", nav_historia: "Our story", nav_mundo: "Worldwide", nav_prof: "Professionals", nav_contato: "Contact",
+    nav_eua: "USA",
+    u_rotulo: "In the United States",
+    u_titulo: "A success that is <em>already real in the U.S.</em>",
+    u_texto: "Besides being in more than 30 countries, <b>Soul Professional</b> is already part of everyday life in Miami salons. The products are FDA-registered and ready for sale, the brand has its own company in Florida, and Glauber Serafim, named by Forbes among the 23 most renowned hairstylists in the world, is always in the country with his courses.",
+    u_foto: "Soul Professional on the screens of Times Square, New York.",
+    u1v: "20+",
+    u1u: "salons",
+    u1: "in Miami work with Soul Professional",
+    u2: "registered products, ready for sale in the U.S.",
+    u3u: "salons",
+    u3: "owned by Glauber Serafim in Miami",
+    u4v: "Courses",
+    u4u: "all year",
+    u4: "with Glauber Serafim in Miami and Orlando, several times a year",
+    u_trilha: "Our journey in the U.S.",
+    u_t1a: "Miami",
+    u_t1b: "Our own U.S. company",
+    u_t1c: "Brazilian Soul Hair Cosmetics LLC gives the brand its own base in Florida.",
+    u_t2a: "Miami salons",
+    u_t2b: "20+ partner salons",
+    u_t2c: "The brand’s products and techniques are already part of daily work in Miami salons.",
+    u_t3b: "In Forbes, from Miami",
+    u_t3c: "Forbes features Ana Mauro and Glauber Serafim and the Miami-based brand.",
+    u_t4a: "New York",
+    u_t4b: "On the Times Square screens",
+    u_t4c: "Soul Professional takes over the screens of one of the most-watched places in the world.",
+    u_t5a: "Jan 2027 · Miami",
+    u_t5c: "Back at the leading beauty trade show in the Americas, January 26–28.",
+    u_c_rotulo: "Expansion plan",
+    u_c_titulo: "We want distributors to be part of <em>this success</em>",
+    u_c_texto: "Now, with our U.S. expansion plan, we are looking for partners to take Soul Professional to new states and more salons. Grow with a brand that already works in the country.",
+    u_c_botao: "I want to be a distributor <span class=\"seta\" aria-hidden=\"true\">→</span>",
+    u_c_link: "See the distributor program",
     loja: "Official store",
     ab_rotulo: "Professional hair care",
     ab_titulo: '<span class="p">Caring</span> <span class="p" style="animation-delay:.08s">for</span> <span class="p" style="animation-delay:.16s">your</span> <span class="p" style="animation-delay:.24s"><em>beauty</em></span> <span class="p" style="animation-delay:.32s">and</span> <span class="p" style="animation-delay:.40s"><em>soul.</em></span>',
@@ -800,6 +910,39 @@ var TEXTOS = {
   es: {
     previa: "Vista previa del nuevo sitio institucional, versión 4. Nada se ha publicado en soulprofessional.com.br. Imágenes de ambiente creadas con IA, a reemplazar por fotos reales.",
     nav_linhas: "Líneas", nav_teste: "Test del cabello", nav_formol: "Sin formol", nav_historia: "Nuestra historia", nav_mundo: "En el mundo", nav_prof: "Profesionales", nav_contato: "Contacto",
+    nav_eua: "EE. UU.",
+    u_rotulo: "En Estados Unidos",
+    u_titulo: "Un éxito que <em>ya es realidad en EE. UU.</em>",
+    u_texto: "Además de estar en más de 30 países, <b>Soul Professional</b> ya forma parte de la rutina de los salones de Miami. Los productos están registrados en la FDA y listos para la venta, la marca tiene empresa propia en Florida y Glauber Serafim, citado por Forbes entre los 23 peluqueros más reconocidos del mundo, está siempre en el país con sus cursos.",
+    u_foto: "Soul Professional en las pantallas de Times Square, Nueva York.",
+    u1v: "+20",
+    u1u: "salones",
+    u1: "de belleza en Miami trabajan con Soul Professional",
+    u2: "productos registrados y listos para la venta en EE. UU.",
+    u3u: "salones",
+    u3: "de belleza de Glauber Serafim en Miami",
+    u4v: "Cursos",
+    u4u: "todo el año",
+    u4: "con Glauber Serafim en Miami y Orlando, varias veces al año",
+    u_trilha: "Nuestra trayectoria en EE. UU.",
+    u_t1a: "Miami",
+    u_t1b: "Empresa propia en EE. UU.",
+    u_t1c: "Brazilian Soul Hair Cosmetics LLC le da a la marca una base propia en Florida.",
+    u_t2a: "Salones de Miami",
+    u_t2b: "Más de 20 salones aliados",
+    u_t2c: "Los productos y las técnicas de la marca ya forman parte del día a día de salones de Miami.",
+    u_t3b: "En Forbes, desde Miami",
+    u_t3c: "Forbes presenta a Ana Mauro y Glauber Serafim y a la marca con base en Miami.",
+    u_t4a: "Nueva York",
+    u_t4b: "En las pantallas de Times Square",
+    u_t4c: "Soul Professional llega a las pantallas de uno de los lugares más vistos del mundo.",
+    u_t5a: "Ene 2027 · Miami",
+    u_t5c: "De vuelta en la principal feria de belleza de las Américas, del 26 al 28 de enero.",
+    u_c_rotulo: "Plan de expansión",
+    u_c_titulo: "Queremos distribuidores que formen parte <em>de este éxito</em>",
+    u_c_texto: "Ahora, con el plan de expansión en Estados Unidos, buscamos socios para llevar Soul Professional a nuevos estados y a más salones. Crece con una marca que ya funciona en el país.",
+    u_c_botao: "Quiero ser distribuidor <span class=\"seta\" aria-hidden=\"true\">→</span>",
+    u_c_link: "Ver el programa de distribuidores",
     loja: "Tienda oficial",
     ab_rotulo: "Cosmética capilar profesional",
     ab_titulo: '<span class="p">Cuidando</span> <span class="p" style="animation-delay:.08s">tu</span> <span class="p" style="animation-delay:.16s"><em>belleza</em></span> <span class="p" style="animation-delay:.24s">y</span> <span class="p" style="animation-delay:.32s">tu</span> <span class="p" style="animation-delay:.40s"><em>alma.</em></span>',
